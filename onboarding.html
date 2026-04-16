@@ -1,0 +1,125 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depo SaaS | Yeni Musteri</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="desktop-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-label">Platform</span>
+          <h1>Yeni musteri</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="toolbar-button toolbar-button--muted" href="./index.html">Musterilere don</a>
+        </div>
+      </header>
+
+      <main class="workspace workspace--onboarding">
+        <section class="panel panel-form" aria-labelledby="onboarding-title">
+          <div class="panel-head panel-head--tight">
+            <div>
+              <h2 id="onboarding-title">Musteri ve ilk kurulum</h2>
+              <p>Tek ekranda tenant, paket, profil ve ilk admin bilgisi.</p>
+            </div>
+            <div class="panel-head-actions">
+              <div class="panel-meta">Yeni kayit</div>
+              <a class="mini-action mini-action--strong" href="./customer-home.html">Musteri gorunumu</a>
+            </div>
+          </div>
+
+          <form class="form-shell" id="onboarding-form">
+            <section class="form-section">
+              <h3>Temel bilgi</h3>
+              <div class="field-grid field-grid--dense">
+                <label>
+                  Musteri adi
+                  <input name="customerName" value="Nova Eczanesi" />
+                </label>
+                <label>
+                  Tenant kodu
+                  <input name="tenantCode" value="nova-eczane" />
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>Paket ve profil</h3>
+              <div class="field-grid field-grid--dense">
+                <label>
+                  Paket
+                  <select name="packageType">
+                    <option>BASIC</option>
+                    <option>STANDARD</option>
+                    <option>PROFESSIONAL</option>
+                    <option>ENTERPRISE</option>
+                  </select>
+                </label>
+                <label>
+                  Kurulum profili
+                  <select name="deploymentProfile">
+                    <option>Basit tek alan</option>
+                    <option>Lokasyonlu depo</option>
+                    <option>Cok antenli saha</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-grid field-grid--dense">
+                <label>
+                  Depo adi
+                  <input name="warehouseName" value="Ana stok" />
+                </label>
+                <label>
+                  Not
+                  <input name="setupNote" value="USB okuyucu ile baslayacak" />
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>Ilk admin</h3>
+              <div class="field-grid field-grid--dense">
+                <label>
+                  Ad soyad
+                  <input name="adminName" value="Ayse Demir" />
+                </label>
+                <label>
+                  E-posta
+                  <input name="adminEmail" value="ayse@novaeczane.com" />
+                </label>
+              </div>
+              <div class="field-grid field-grid--dense">
+                <label>
+                  Gecici sifre
+                  <input name="temporaryPassword" value="Nova12345" />
+                </label>
+                <label>
+                  Telefon
+                  <input name="phone" value="0532 000 00 00" />
+                </label>
+              </div>
+            </section>
+          </form>
+        </section>
+
+        <aside class="panel panel-detail" aria-labelledby="preview-title">
+          <div class="panel-head panel-head--tight">
+            <div>
+              <h2 id="preview-title">Onizleme</h2>
+              <p>Bu kayit olustugunda gorecegin sonuc</p>
+            </div>
+          </div>
+
+          <div class="detail-card onboarding-preview" id="onboarding-preview"></div>
+        </aside>
+      </main>
+    </div>
+    <script src="./src/data/onboarding-defaults.js"></script>
+    <script src="./src/components/onboarding-preview.js"></script>
+    <script src="./src/pages/onboarding-page.js"></script>
+  </body>
+</html>
+

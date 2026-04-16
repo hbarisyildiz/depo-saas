@@ -1,0 +1,142 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depo SaaS | Paket ve yetenekler</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="desktop-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-label">Platform</span>
+          <h1>Paket ve yetenekler</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="toolbar-button toolbar-button--muted" href="./customer-detail.html">Detaya don</a>
+        </div>
+      </header>
+
+      <main class="workspace workspace--detail-page">
+        <section class="panel panel-form" aria-labelledby="package-title">
+          <div class="panel-head panel-head--tight">
+            <div>
+              <h2 id="package-title">Narin Kuyumculuk</h2>
+              <p id="package-subtitle">Paket secimi ve musteri bazli yetenek override alani</p>
+            </div>
+            <div class="panel-head-actions">
+              <div class="panel-meta" id="package-tenant-meta">Tenant: narin-kuyumculuk</div>
+              <a class="mini-action mini-action--strong" href="./customer-detail.html">Degisiklikleri kaydet</a>
+            </div>
+          </div>
+
+          <form class="form-shell" id="package-features-form">
+            <section class="form-section">
+              <h3>Ticari cerceve</h3>
+              <div class="field-grid field-grid--dense">
+                <label>
+                  Paket
+                  <select name="packageType">
+                    <option>BASIC</option>
+                    <option selected>STANDARD</option>
+                    <option>PROFESSIONAL</option>
+                    <option>ENTERPRISE</option>
+                  </select>
+                </label>
+                <label>
+                  Kurulum profili
+                  <select name="deploymentProfile">
+                    <option>Basit tek alan</option>
+                    <option selected>Lokasyonlu kucuk depo</option>
+                    <option>Cok antenli saha</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>Limitler</h3>
+              <div class="field-grid field-grid--dense field-grid--triple">
+                <label>
+                  Depo limiti
+                  <input name="warehouseLimit" value="1" />
+                </label>
+                <label>
+                  Cihaz limiti
+                  <input name="deviceLimit" value="4" />
+                </label>
+                <label>
+                  Kullanici limiti
+                  <input name="userLimit" value="5" />
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>Yetenek override</h3>
+              <div class="checkbox-grid">
+                <label class="toggle-row">
+                  <input type="checkbox" name="mobileEnabled" checked />
+                  <span>Mobil kullanim</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" name="multiWarehouse" />
+                  <span>Coklu depo</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" name="gateFlows" />
+                  <span>Gate akislari</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" name="userManagement" checked />
+                  <span>Kullanici yonetimi</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" name="shipmentValidation" checked />
+                  <span>Sevkiyat dogrulama</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" name="advancedReporting" />
+                  <span>Gelismis raporlama</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" name="apiIntegration" />
+                  <span>API / entegrasyon</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" name="itemFinder" checked />
+                  <span>Urun bul</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <h3>Owner notu</h3>
+              <label>
+                Degisiklik nedeni
+                <input name="ownerReason" value="Yeni terminal talebi nedeniyle cihaz limiti artis ve kullanici yonetimi acik kalacak" />
+              </label>
+            </section>
+          </form>
+        </section>
+
+        <aside class="panel panel-side-detail" aria-labelledby="package-preview-title">
+          <div class="panel-head panel-head--tight">
+            <div>
+              <h2 id="package-preview-title">Onizleme</h2>
+              <p>Kaydetmeden once etkisi</p>
+            </div>
+          </div>
+
+          <div class="detail-card" id="package-preview-body"></div>
+        </aside>
+      </main>
+    </div>
+      <script src="./src/data/customer-detail.js"></script>
+      <script src="./src/data/package-features.js"></script>
+      <script src="./src/components/package-features-preview.js"></script>
+      <script src="./src/pages/package-features-page.js"></script>
+      <script src="./prototype-actions.js"></script>
+  </body>
+</html>

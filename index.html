@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depo SaaS | Musteriler</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="desktop-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-label">Platform</span>
+          <h1>Musteriler</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="toolbar-button toolbar-button--muted" href="./customer-detail.html">Ornek detayi ac</a>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel panel-list" aria-labelledby="customers-title">
+          <div class="panel-head panel-head--tight">
+            <div>
+              <h2 id="customers-title">Musteri listesi</h2>
+              <p>Liste ana ekrandir. Karar icin kisa detay sagda acilir.</p>
+            </div>
+            <div class="panel-head-actions">
+              <div class="panel-meta" id="customer-count"></div>
+              <button type="button" class="mini-action">Filtre</button>
+              <a class="mini-action mini-action--strong" href="./onboarding.html">Yeni musteri</a>
+            </div>
+          </div>
+
+          <div class="table-wrap table-wrap--compact">
+            <table>
+              <thead>
+                <tr>
+                  <th>Musteri</th>
+                  <th>Paket</th>
+                  <th>Profil</th>
+                  <th>Durum</th>
+                  <th>Son aktivite</th>
+                </tr>
+              </thead>
+              <tbody id="customers-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel panel-detail" aria-labelledby="detail-title">
+          <div class="panel-head panel-head--tight">
+            <div>
+              <h2 id="detail-title">Musteri detayi</h2>
+              <p>Secili kayit icin hizli owner ozeti</p>
+            </div>
+          </div>
+
+          <div class="detail-card" id="detail-card">
+            <div class="detail-empty">
+              Listeden bir musteri sec.
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./src/data/customers.js"></script>
+    <script src="./src/components/customer-detail-panel.js"></script>
+    <script src="./src/pages/customers-page.js"></script>
+  </body>
+</html>
+
+

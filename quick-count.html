@@ -1,0 +1,190 @@
+﻿<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depo SaaS | Hizli sayim</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-customer-nav="count">
+    <div class="desktop-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-label">Customer</span>
+          <h1>Hizli sayim</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="toolbar-button toolbar-button--muted" href="./customer-home.html">Ana ekrana don</a>
+        </div>
+      </header>
+
+      <div class="customer-layout customer-layout--detail-collapsed">
+<aside class="customer-nav">
+  <div class="customer-nav__head">
+    <span class="customer-nav__eyebrow">Musteri paneli</span>
+    <strong>Nova Eczanesi</strong>
+    <small>BASIC paket</small>
+  </div>
+  <nav class="customer-nav__links">
+    <a class="nav-link" href="./customer-home.html">Mini dashboard</a>
+    <a class="nav-link" href="./stocks.html">Stoklar</a>
+    <a class="nav-link" href="./products.html">Urunler</a>
+    <a class="nav-link" href="./entry-exit.html">Giris / cikis</a>
+    <a class="nav-link is-active" href="./quick-count.html">Hizli sayim</a>
+    <a class="nav-link" href="./finder.html">Son gorulme</a>
+  </nav>
+</aside>
+<main class="workspace workspace--count-page">
+        <section class="panel panel-main-detail panel-count-main" aria-labelledby="count-title">
+          <div class="panel-head panel-head--tight">
+            <div>
+              <h2 id="count-title">Sayim oturumu</h2>
+              <p>Detayli denetim degil, sahadaki mevcut stok resmini hizlica dogrulama akisi</p>
+            </div>
+            <div class="panel-head-actions">
+              <div class="panel-meta">Oturum: Bugun 14:20</div>
+              <a class="mini-action mini-action--strong" href="./customer-home.html">Sayimi kapat</a>
+              <button type="button" class="mini-action" data-open-detail>Detayi goster</button>
+            </div>
+          </div>
+
+          <div class="detail-page-body count-body">
+            <section class="detail-strip detail-strip--count">
+              <article class="detail-metric">
+                <span>Sayilan</span>
+                <strong>148</strong>
+              </article>
+              <article class="detail-metric">
+                <span>Eslesen</span>
+                <strong>132</strong>
+              </article>
+              <article class="detail-metric">
+                <span>Eksik</span>
+                <strong>11</strong>
+              </article>
+              <article class="detail-metric">
+                <span>Beklenmeyen</span>
+                <strong>5</strong>
+              </article>
+            </section>
+
+            <section class="detail-columns detail-columns--count">
+              <article class="detail-block">
+                <div class="block-head">
+                  <h3>Sayim ayari</h3>
+                </div>
+                <div class="field-grid field-grid--dense field-grid--triple">
+                  <label>
+                    Alan
+                    <select>
+                      <option>Ilac dolabi</option>
+                      <option>Ana raf</option>
+                      <option>Arka oda</option>
+                    </select>
+                  </label>
+                  <label>
+                    Mod
+                    <select>
+                      <option>Hizli kontrol</option>
+                      <option>Raf kontrolu</option>
+                    </select>
+                  </label>
+                  <label>
+                    Kaynak
+                    <select>
+                      <option>Terminal</option>
+                      <option>Web + barkod</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="action-stack action-stack--inline">
+                  <button type="button" class="row-action" data-demo-action="Sayim oturumu baslatildi.">Sayimi baslat</button>
+                  <button type="button" class="row-action row-action--muted" data-demo-action="Alan secimi sifirlandi.">Yeni alan sec</button>
+                </div>
+              </article>
+
+              <article class="detail-block">
+                <div class="block-head">
+                  <h3>Anlik sonuc</h3>
+                </div>
+                <div class="signal-table-wrap">
+                  <table class="compact-table">
+                    <thead>
+                      <tr>
+                        <th>Durum</th>
+                        <th>Urun</th>
+                        <th>Adet</th>
+                        <th>Not</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><span class="status-pill ok">Eslesti</span></td>
+                        <td>Ateş düşürücü şurup</td>
+                        <td>24</td>
+                        <td>Beklenen adetle uyumlu</td>
+                      </tr>
+                      <tr>
+                        <td><span class="status-pill warn">Eksik</span></td>
+                        <td>Kedi vitamin damlası</td>
+                        <td>3</td>
+                        <td>Beklenenin altinda</td>
+                      </tr>
+                      <tr>
+                        <td><span class="status-pill soft">Beklenmeyen</span></td>
+                        <td>Serum seti</td>
+                        <td>2</td>
+                        <td>Bu alanda beklenmiyor</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </section>
+          </div>
+        </section>
+
+        <aside class="panel panel-side-detail panel-count-side" aria-labelledby="count-side-title">
+          <div class="panel-head panel-head--tight panel-head--with-action">
+            <div>
+              <h2 id="count-side-title">Sayim ozeti</h2>
+              <p>Kisa karar paneli</p>
+            </div>
+            <button type="button" class="mini-action" data-detail-toggle>Detayi gizle</button>
+          </div>
+
+          <div class="detail-card">
+            <section class="detail-section detail-section--tight detail-section--first">
+              <h3>Bu sayim ne verir?</h3>
+              <ul class="compact-list">
+                <li>Eldeki stok sistemle uyumlu mu</li>
+                <li>Eksik gorunen urunler hangileri</li>
+                <li>Beklenmeyen urun var mi</li>
+              </ul>
+            </section>
+
+            <section class="detail-section detail-section--tight">
+              <h3>Operator notu</h3>
+              <p>Sayim bittiginde detayli audit degil, hizli operasyon karari cikmasi hedeflenir.</p>
+            </section>
+
+            <section class="detail-section detail-section--tight">
+              <h3>Hizli aksiyon</h3>
+              <div class="action-stack">
+                <a class="row-action" href="./finder.html">Eksikleri incele</a>
+                <a class="row-action row-action--muted" href="./stocks.html">Stoklara don</a>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </main>
+    </div>
+      <script src="./prototype-actions.js"></script>
+      <script src="./customer-shell.js"></script>
+  </body>
+</html>
+
+
+
+
+
