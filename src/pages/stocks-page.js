@@ -8,7 +8,7 @@ const fallbackStocks = [
     status: 'Depoda',
     statusTone: 'ok',
     lastSeenLocation: 'Ilac dolabi',
-    hasRfid: 'Var',
+    rfidDistribution: '124 / 0',
     lastMovementAt: 'Bugun 10:42',
     lastInboundAt: 'Bugun 10:42',
     lastOutboundAt: 'Yok',

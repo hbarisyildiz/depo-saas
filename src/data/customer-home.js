@@ -11,6 +11,7 @@ window.DepoSaas.customerHomeModel = {
   ],
   quickLinks: [
     { label: 'Stoklar', href: './stocks.html', note: 'Eldeki urunleri ac' },
+    { label: 'Tekil stok', href: './unique-stock.html', note: 'Fiziksel birimleri ayri listele' },
     { label: 'Urunler', href: './products.html', note: 'Kartlari ve barkodu yonet' },
     { label: 'Giris / cikis', href: './entry-exit.html', note: 'Hizli islem kaydi ac' },
     { label: 'Hizli sayim', href: './quick-count.html', note: 'Alan dogrulamasi yap' },

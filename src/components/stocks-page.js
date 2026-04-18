@@ -9,7 +9,7 @@ function renderStocksRowsMarkup(items, selectedId) {
           <td>${item.quantity}</td>
           <td><span class="status-pill ${item.statusTone}">${item.status}</span></td>
           <td>${item.lastSeenLocation}</td>
-          <td>${item.hasRfid}</td>
+          <td>${item.rfidDistribution}</td>
           <td>${item.lastMovementAt}</td>
         </tr>
       `,
@@ -38,7 +38,7 @@ window.DepoSaas.renderStocksLayout = function renderStocksLayout() {
       </div>
       <div class="table-wrap table-wrap--compact">
         <table>
-          <thead><tr><th>Urun</th><th>Adet</th><th>Durum</th><th>Son gorulen yer</th><th>RFID</th><th>Son hareket</th></tr></thead>
+          <thead><tr><th>Urun</th><th>Adet</th><th>Durum</th><th>Son gorulen yer</th><th>RFID'li / RFID'siz</th><th>Son hareket</th></tr></thead>
           <tbody id="stocks-body"></tbody>
         </table>
       </div>
@@ -61,14 +61,15 @@ window.DepoSaas.renderStockSide = function renderStockSide(item) {
   return `
     <section class="detail-section detail-section--tight detail-section--first">
       <h3>${item.productName}</h3>
-      <div class="detail-grid detail-grid--single">
-        <article class="detail-metric"><span>Mevcut adet</span><strong>${item.quantity}</strong></article>
-        <article class="detail-metric"><span>Son gorulen yer</span><strong>${item.lastSeenLocation}</strong></article>
-        <article class="detail-metric"><span>Son giris</span><strong>${item.lastInboundAt}</strong></article>
-        <article class="detail-metric"><span>Son cikis</span><strong>${item.lastOutboundAt}</strong></article>
-      </div>
+        <div class="detail-grid detail-grid--single">
+          <article class="detail-metric"><span>Mevcut adet</span><strong>${item.quantity}</strong></article>
+          <article class="detail-metric"><span>Son gorulen yer</span><strong>${item.lastSeenLocation}</strong></article>
+          <article class="detail-metric"><span>RFID'li / RFID'siz</span><strong>${item.rfidDistribution}</strong></article>
+          <article class="detail-metric"><span>Son giris</span><strong>${item.lastInboundAt}</strong></article>
+          <article class="detail-metric"><span>Son cikis</span><strong>${item.lastOutboundAt}</strong></article>
+        </div>
     </section>
     <section class="detail-section detail-section--tight"><h3>Uyarilar</h3><ul class="compact-list">${renderStockWarningsMarkup(item.warnings)}</ul></section>
-    <section class="detail-section detail-section--tight"><h3>Hizli aksiyon</h3><div class="action-stack"><a class="row-action" href="./entry-exit.html">Giris kaydi ac</a><a class="row-action row-action--muted" href="./stock-trace.html">Stok detayini ac</a></div></section>
+    <section class="detail-section detail-section--tight"><h3>Hizli aksiyon</h3><div class="action-stack"><a class="row-action" href="./entry-exit.html">Giris kaydi ac</a><a class="row-action row-action--muted" href="./unique-stock.html">Tekil stoklari ac</a><a class="row-action row-action--muted" href="./stock-trace.html">Stok detayini ac</a></div></section>
   `;
 };

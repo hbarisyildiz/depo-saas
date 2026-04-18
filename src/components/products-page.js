@@ -90,16 +90,8 @@ window.DepoSaas.renderProductSide = function renderProductSide(product) {
           <strong>${product.barcode}</strong>
         </article>
         <article class="detail-metric">
-          <span>RFID kullanimi</span>
-          <strong>${product.rfidUsage}</strong>
-        </article>
-        <article class="detail-metric">
-          <span>RFID'li stok</span>
-          <strong>${product.taggedCount}</strong>
-        </article>
-        <article class="detail-metric">
-          <span>RFID'siz stok</span>
-          <strong>${product.untaggedCount}</strong>
+          <span>RFID politikasi</span>
+          <strong>${product.rfidPolicy}</strong>
         </article>
         <article class="detail-metric">
           <span>Kategori</span>
@@ -130,11 +122,11 @@ window.DepoSaas.renderProductSide = function renderProductSide(product) {
           <input value="" placeholder="869..." />
         </label>
         <label>
-          RFID kullanimi
+          RFID politikasi
           <select>
-            <option>Kullaniliyor</option>
-            <option>Kismi</option>
+            <option>Zorunlu</option>
             <option>Yok</option>
+            <option>Opsiyonel</option>
           </select>
         </label>
       </div>
@@ -142,10 +134,6 @@ window.DepoSaas.renderProductSide = function renderProductSide(product) {
         <label>
           Kategori
           <input value="" placeholder="Kategori" />
-        </label>
-        <label>
-          RFID'li stok
-          <input value="" placeholder="0" />
         </label>
       </div>
       <div class="field-grid field-grid--dense">
@@ -158,12 +146,8 @@ window.DepoSaas.renderProductSide = function renderProductSide(product) {
             <option>gram</option>
           </select>
         </label>
-        <label>
-          RFID'siz stok
-          <input value="" placeholder="0" />
-        </label>
       </div>
-      <div class="field-grid field-grid--dense">
+      <div class="field-grid field-grid--dense field-grid--single">
         <label>
           Durum
           <select>
@@ -177,6 +161,8 @@ window.DepoSaas.renderProductSide = function renderProductSide(product) {
     <section class="detail-section detail-section--tight">
       <h3>Hizli aksiyon</h3>
       <div class="action-stack">
+        <a class="row-action" href="./stocks.html">Stok ozetini ac</a>
+        <a class="row-action row-action--muted" href="./unique-stock.html">Tekil stoklari ac</a>
         <button type="button" class="row-action" data-demo-action="Urun karti kaydedildi.">Karti kaydet</button>
         <button type="button" class="row-action row-action--muted" data-demo-action="Urun pasif duruma alindi.">Pasife al</button>
       </div>

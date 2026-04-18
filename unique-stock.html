@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depo SaaS | Tekil stok</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-customer-nav="units">
+    <div class="desktop-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-label">Customer</span>
+          <h1>Tekil stok</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="toolbar-button toolbar-button--muted" href="./stocks.html">Stoklara don</a>
+        </div>
+      </header>
+
+      <div class="customer-layout">
+        <aside class="customer-nav" data-customer-shell></aside>
+        <main class="workspace workspace--units-page" id="unique-stock-page"></main>
+      </div>
+
+      <script src="./src/data/customer-context.js"></script>
+      <script src="./src/data/unique-stock.js"></script>
+      <script src="./src/components/unique-stock-page.js"></script>
+      <script src="./src/pages/unique-stock-page.js"></script>
+      <script src="./prototype-actions.js"></script>
+      <script src="./customer-shell.js"></script>
+    </div>
+  </body>
+</html>

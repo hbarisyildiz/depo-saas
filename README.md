@@ -16,8 +16,11 @@ Static prototype for the package-based RFID + WMS SaaS direction.
 - `Finder / son gorulme` screen is the tenth page moved into a real app structure
 - `Stock trace / stok detayi` screen is the eleventh page moved into a real app structure
 - `Quick count / hizli sayim` screen is the twelfth page moved into a real app structure
+- `Unique stock / tekil stok` screen is the thirteenth page added for per-item tracking
 - shared files now live under `src/` for data, components, and pages
 - customer workspace nav and customer context are now shared instead of duplicated per page
+- customer flow now includes a dedicated `Tekil stok` layer between product cards and stock summaries
+- platform flow now has a shared navigation shell across list/onboarding/detail/package/support screens
 
 ## Real app slices
 - `src/data/customers.js`
@@ -37,6 +40,7 @@ Static prototype for the package-based RFID + WMS SaaS direction.
 - `src/pages/support-health-page.js`
 - `src/data/customer-home.js`
 - `src/data/customer-context.js`
+- `src/data/platform-context.js`
 - `src/components/customer-home-page.js`
 - `src/pages/customer-home-page.js`
 - `src/data/stocks.js`
@@ -57,5 +61,8 @@ Static prototype for the package-based RFID + WMS SaaS direction.
 - `src/data/quick-count.js`
 - `src/components/quick-count-page.js`
 - `src/pages/quick-count-page.js`
+- `src/data/unique-stock.js`
+- `src/components/unique-stock-page.js`
+- `src/pages/unique-stock-page.js`
 
 This is the reference pattern for the next screens.

@@ -91,6 +91,7 @@ window.DepoSaas.renderStockTracePage = function renderStockTracePage(model) {
           <h3>Hizli aksiyon</h3>
           <div class="action-stack">
             <a class="row-action" href="./entry-exit.html">Giris / cikis ac</a>
+            <a class="row-action row-action--muted" href="./unique-stock.html">Tekil stoklari ac</a>
             <a class="row-action row-action--muted" href="./quick-count.html">Hizli sayimi ac</a>
           </div>
         </section>

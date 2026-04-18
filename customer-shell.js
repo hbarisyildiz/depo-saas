@@ -10,6 +10,7 @@
     const links = [
       { key: 'home', href: './customer-home.html', label: 'Mini dashboard' },
       { key: 'stocks', href: './stocks.html', label: 'Stoklar' },
+      { key: 'units', href: './unique-stock.html', label: 'Tekil stok' },
       { key: 'products', href: './products.html', label: 'Urunler' },
       { key: 'entry', href: './entry-exit.html', label: 'Giris / cikis' },
       { key: 'count', href: './quick-count.html', label: 'Hizli sayim' },
