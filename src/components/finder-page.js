@@ -21,7 +21,7 @@ window.DepoSaas.renderFinderLayout = function renderFinderLayout(model) {
       <div class="panel-head panel-head--tight">
         <div>
           <h2 id="finder-title">Urun izi</h2>
-          <p>Web panelde urunun son gorulen yerini, son okunma zamanini ve kayit izini goster</p>
+          <p>Urun bazli son iz ozetini goster; tek tek fiziksel birimler Tekil stok ekraninda izlenir</p>
         </div>
         <div class="panel-meta">Son iz kayitlari</div>
       </div>
@@ -90,7 +90,7 @@ window.DepoSaas.renderFinderSide = function renderFinderSide(item) {
           <strong>${item.seenAt}</strong>
         </article>
         <article class="detail-metric">
-          <span>RFID durumu</span>
+          <span>RFID politikasi</span>
           <strong>${item.rfidState}</strong>
         </article>
         <article class="detail-metric">
@@ -113,6 +113,7 @@ window.DepoSaas.renderFinderSide = function renderFinderSide(item) {
       <h3>Hizli aksiyon</h3>
       <div class="action-stack">
         <a class="row-action" href="./stock-trace.html">Stok kartini ac</a>
+        <a class="row-action row-action--muted" href="./unique-stock.html">Tekil stoklari ac</a>
         <a class="row-action row-action--muted" href="./quick-count.html">Hizli sayimi ac</a>
       </div>
     </section>

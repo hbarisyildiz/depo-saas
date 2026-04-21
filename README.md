@@ -1,6 +1,37 @@
-﻿# Depo SaaS Prototype
+# Depo SaaS Prototype
 
-Static prototype for the package-based RFID + WMS SaaS direction.
+Static prototype for turning `C:\development\depo` into a package-based RFID + WMS SaaS product.
+
+## Open first
+- [START-HERE.md](./START-HERE.md)
+- [docs/SESSION-HANDOFF.md](./docs/SESSION-HANDOFF.md)
+
+## Product goal
+- final destination is the real `depo` product, not a separate throwaway UI
+- this repo is the SaaS/workspace framing layer for that product
+- the job here is to define how the same WMS core is sold, onboarded, and experienced by different user types
+- the first commercial direction is multi-tenant, package-based delivery with manual onboarding and controlled feature assignment
+
+## Source product alignment
+- source product: `C:\development\depo`
+- protected core: backend domain, tenant context, RFID ingest, movement/tag state backbone, auth, observability
+- reframed layers: app shell, workspace routing, onboarding language, package presentation, customer admin experience, operator experience
+
+## User types
+- `platform_owner` / `internal_support`: customer list, package assignment, onboarding, support, health, overrides
+- `customer_admin`: mini dashboard, stock, products, receiving/shipping, finder, quick count, setup visibility
+- `operator`: simplified operational flows for quick count, item finding, entry/exit, and field work
+
+## Workspace target
+- `Platform Workspace`: used to sell, provision, activate, support, and steer tenants
+- `Customer Workspace`: used by customer admins to run the warehouse day to day
+- `Operator Workspace`: used by field or terminal-oriented operators in a reduced workflow
+
+## Commercial framing
+- package assignment stays on the platform side
+- deployment profile is separate from package
+- starter package should feel like a simple RFID-supported WMS
+- advanced RFID, gate, analytics, and enterprise depth are layered back in by capability
 
 ## Current transition status
 - HTML prototype screens are in place
@@ -20,7 +51,8 @@ Static prototype for the package-based RFID + WMS SaaS direction.
 - shared files now live under `src/` for data, components, and pages
 - customer workspace nav and customer context are now shared instead of duplicated per page
 - customer flow now includes a dedicated `Tekil stok` layer between product cards and stock summaries
-- platform flow now has a shared navigation shell across list/onboarding/detail/package/support screens
+- current prototype coverage is strongest for `Platform Workspace` and `Customer Workspace`
+- `Operator Workspace` still needs a dedicated simplified shell and its own screen contracts
 
 ## Real app slices
 - `src/data/customers.js`
@@ -40,7 +72,6 @@ Static prototype for the package-based RFID + WMS SaaS direction.
 - `src/pages/support-health-page.js`
 - `src/data/customer-home.js`
 - `src/data/customer-context.js`
-- `src/data/platform-context.js`
 - `src/components/customer-home-page.js`
 - `src/pages/customer-home-page.js`
 - `src/data/stocks.js`
@@ -65,4 +96,4 @@ Static prototype for the package-based RFID + WMS SaaS direction.
 - `src/components/unique-stock-page.js`
 - `src/pages/unique-stock-page.js`
 
-This is the reference pattern for the next screens.
+This is the reference pattern for the next screens and the bridge toward the real `depo` application.

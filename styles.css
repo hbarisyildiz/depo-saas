@@ -101,51 +101,6 @@ label {
   gap: 8px;
 }
 
-.platform-shell {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.56);
-  box-shadow: var(--shadow);
-}
-
-.platform-shell__label {
-  color: var(--muted);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.platform-shell__links {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.platform-shell__link {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 10px;
-  border-radius: 10px;
-  color: var(--ink);
-  border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.58);
-}
-
-.platform-shell__link:hover {
-  background: rgba(30, 106, 81, 0.08);
-}
-
-.platform-shell__link.is-active {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-color: rgba(30, 106, 81, 0.14);
-}
-
 .toolbar-button {
   display: inline-flex;
   align-items: center;
@@ -521,10 +476,6 @@ tbody tr.is-selected {
     grid-template-columns: 1fr;
   }
 
-  .platform-shell {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }
 
 .field-grid--triple {
