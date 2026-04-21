@@ -6,16 +6,18 @@ Bu dosya, `depo-saas` projesi ayri bir IDE/pencere olarak acildiginda prompt gec
 
 ## 1. Repo amaci
 
-Bu repo ayri bir urun degil. Amac:
+Bu repo yeni urunun resmi repo'sudur.
 
-- `C:\development\depo` icindeki asil RFID + WMS cekirdegini cope atmadan
-- onun SaaS, paket, tenant, workspace ve onboarding katmanini netlestirmek
-- ekranlari ve veri sozlesmelerini once prototipte dondurmek
+Amac:
+
+- `C:\development\depo` icindeki mevcut RFID + WMS bilgisinden faydalanmak
+- ama yeni urunu kontrollu sekilde `depo-saas` icinde insa etmek
+- paket, tenant, workspace ve onboarding katmanini kalici olarak burada toplamak
 
 Kisa tanim:
 
-- `depo` = asil domain cekirdegi
-- `depo-saas` = urunun nasil satildigi, acildigi ve farkli rollere nasil gorundugu
+- `depo` = referans domain kaynagi
+- `depo-saas` = yeni resmi urun
 
 ## 2. Bugune kadar netlesen ana urun kararlari
 
@@ -161,7 +163,20 @@ Not:
 - Yani su an hedef durum: global platform flow bar yok.
 - Customer tarafinda ortak sol menu var.
 
-## 8. Su an dikkat edilmesi gereken local durum
+## 8. Calisma ilkesi
+
+Dogru calisma sekli:
+
+1. Yeni is once `depo-saas` icinde dusunulur
+2. Gerekirse `depo` icinde benzer akis incelenir
+3. Uygulama karari `depo-saas` icinde verilir
+4. Kalici source of truth `depo-saas` olur
+
+Kural:
+
+- ayni ozelligi iki repoda paralel source of truth yapma
+
+## 9. Su an dikkat edilmesi gereken local durum
 
 Bu repo bazen `depo` penceresinden yonetildigi icin, prompt gecmisi dogrudan `depo-saas` penceresinde gorunmeyebilir.
 
@@ -178,7 +193,7 @@ Ozellikle son turda degisen alanlar:
 - platform shell'in kaldirilmasi
 - docs backlog dosyalari
 
-## 9. Bir sonraki mantikli teknik adimlar
+## 10. Bir sonraki mantikli teknik adimlar
 
 Sira onerisi:
 
@@ -189,10 +204,11 @@ Sira onerisi:
 5. Sonra `GET /inventory/stock-summary/:productId`
 6. Sonra `GET /customer/dashboard-summary`
 
-## 10. Yeni birisi projeye girerse neyi bilmeli
+## 11. Yeni birisi projeye girerse neyi bilmeli
 
 - Bu repo throwaway mockup degil.
-- Buradaki kararlar asil `depo` urunune geri tasinacak.
+- Burasi yeni resmi urun repo'sudur.
+- `depo` referans alinacak ama resmi hedef olmayacak.
 - Tasarim ve ekran dili "RFID sistemi" degil "stok sistemi" gibi konusmali.
 - Basic pakette alarm dili degil sade uyari dili kullanilmali.
 - `Urunler / Stoklar / Tekil stok` ayrimi bozulmamalidir.

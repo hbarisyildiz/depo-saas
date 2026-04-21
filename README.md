@@ -1,21 +1,24 @@
-# Depo SaaS Prototype
+# Depo SaaS
 
-Static prototype for turning `C:\development\depo` into a package-based RFID + WMS SaaS product.
+Official repository for the new package-based RFID + WMS SaaS product.
 
 ## Open first
 - [START-HERE.md](./START-HERE.md)
 - [docs/SESSION-HANDOFF.md](./docs/SESSION-HANDOFF.md)
+- [docs/PRODUCT-TARGET.md](./docs/PRODUCT-TARGET.md)
+- [docs/REPO-ROLES.md](./docs/REPO-ROLES.md)
 
 ## Product goal
-- final destination is the real `depo` product, not a separate throwaway UI
-- this repo is the SaaS/workspace framing layer for that product
-- the job here is to define how the same WMS core is sold, onboarded, and experienced by different user types
+- this is the official repo for the new SaaS product
+- this repo will progressively become the real application codebase
+- the job here is to define and implement how the WMS core is sold, onboarded, and experienced by different user types
 - the first commercial direction is multi-tenant, package-based delivery with manual onboarding and controlled feature assignment
 
 ## Source product alignment
 - source product: `C:\development\depo`
 - protected core: backend domain, tenant context, RFID ingest, movement/tag state backbone, auth, observability
 - reframed layers: app shell, workspace routing, onboarding language, package presentation, customer admin experience, operator experience
+- decision: `depo-saas` is the implementation target, `depo` is the reference source
 
 ## User types
 - `platform_owner` / `internal_support`: customer list, package assignment, onboarding, support, health, overrides
@@ -96,4 +99,4 @@ Static prototype for turning `C:\development\depo` into a package-based RFID + W
 - `src/components/unique-stock-page.js`
 - `src/pages/unique-stock-page.js`
 
-This is the reference pattern for the next screens and the bridge toward the real `depo` application.
+This is the reference pattern for the next screens and the bridge from the legacy `depo` project into the new official SaaS codebase.

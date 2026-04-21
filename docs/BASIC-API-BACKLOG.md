@@ -251,6 +251,8 @@ Useful, but not required to start binding `BASIC` screens.
 - naturally feeds `Stok detayi` next
 - keeps semantics clean:
   product summary first, per-item detail later
+- detailed contract:
+  [STOCK-SUMMARY-CONTRACT.md](./STOCK-SUMMARY-CONTRACT.md)
 
 ## Decision
 If we start coding backend next, the first safe slice should be:
