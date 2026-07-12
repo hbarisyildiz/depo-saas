@@ -4,13 +4,13 @@ import { getTenant } from '../lib/auth';
 // migrated=false olan ekranlar Vite'a tasinana kadar menude pasif gosterilir;
 // tasinan her ekranda bayrak true yapilir (vite.config.ts girisiyle birlikte).
 const NAV_LINKS = [
-  { key: 'home', href: './customer-home.html', label: 'Mini dashboard', migrated: false },
+  { key: 'home', href: './customer-home.html', label: 'Mini dashboard', migrated: true },
   { key: 'stocks', href: './stocks.html', label: 'Stoklar', migrated: true },
-  { key: 'units', href: './unique-stock.html', label: 'Tekil stok', migrated: false },
-  { key: 'products', href: './products.html', label: 'Urunler', migrated: false },
-  { key: 'entry', href: './entry-exit.html', label: 'Giris / cikis', migrated: false },
-  { key: 'count', href: './quick-count.html', label: 'Hizli sayim', migrated: false },
-  { key: 'trace', href: './finder.html', label: 'Son gorulme', migrated: false },
+  { key: 'units', href: './unique-stock.html', label: 'Tekil stok', migrated: true },
+  { key: 'products', href: './products.html', label: 'Urunler', migrated: true },
+  { key: 'entry', href: './entry-exit.html', label: 'Giris / cikis', migrated: true },
+  { key: 'count', href: './quick-count.html', label: 'Hizli sayim', migrated: true },
+  { key: 'trace', href: './finder.html', label: 'Son gorulme', migrated: true },
 ];
 
 export function initCustomerShell(): void {

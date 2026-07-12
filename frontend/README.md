@@ -14,8 +14,19 @@ tasinana kadar kok dizindeki statik prototip referans olarak calisir.
 
 ## Tasinan ekranlar
 
+Tum musteri workspace'i tasindi:
+
 - login
+- customer-home (Mini dashboard)
 - stocks (Stoklar)
+- products (Urunler)
+- entry-exit (Giris / cikis)
+- quick-count (Hizli sayim)
+- stock-trace (Stok detayi — Stoklar'dan ?productId= ile acilir)
+- unique-stock (Tekil stok — RFID bekliyor bos-state)
+- finder (Son gorulme — RFID bekliyor bos-state)
+
+Kalan (platform workspace): index/onboarding/customer-detail/package-features/support-health.
 
 ## Calistirma
 

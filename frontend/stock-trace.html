@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depo SaaS | Stok detayi</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body data-customer-nav="stock-detail">
+    <div class="desktop-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-label">Customer</span>
+          <h1>Stok detayi</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="toolbar-button toolbar-button--muted" href="./stocks.html">Stoklara don</a>
+        </div>
+      </header>
+      <div class="customer-layout">
+        <aside class="customer-nav" data-customer-shell></aside>
+        <main class="workspace workspace--trace-page" id="stock-trace-page"></main>
+      </div>
+    </div>
+    <script type="module" src="./src/screens/stock-trace/stock-trace-page.ts"></script>
+  </body>
+</html>

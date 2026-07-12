@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depo SaaS | Son gorulme</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body data-customer-nav="trace">
+    <div class="desktop-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-label">Customer</span>
+          <h1>Son gorulme</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="toolbar-button toolbar-button--muted" href="./customer-home.html">Ana ekrana don</a>
+        </div>
+      </header>
+      <div class="customer-layout customer-layout--detail-collapsed">
+        <aside class="customer-nav" data-customer-shell></aside>
+        <main class="workspace workspace--finder-page" id="finder-page"></main>
+      </div>
+    </div>
+    <script type="module" src="./src/screens/finder/finder-page.ts"></script>
+  </body>
+</html>

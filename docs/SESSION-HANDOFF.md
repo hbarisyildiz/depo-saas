@@ -245,8 +245,13 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 13. Faz 1 / Dilim 12 basladi — frontend/ altinda Vite + TS (MPA) kuruldu:
     lib (api/auth/html/format) + customer-shell + login + Stoklar tasindi,
     strict TS ile build yesil. Dev: http://localhost:5173 (statik prototip 4173'te).
-14. Siradaki: kalan ekranlarin Vite'a tasinmasi (home, products, entry-exit,
-    quick-count, stock-trace) ve eski prototipin emekliye ayrilmasi
+14. Faz 1 / Dilim 13 tamamlandi — kalan 7 musteri ekrani Vite+TS'e tasindi
+    (customer-home, products, entry-exit, quick-count, stock-trace, unique-stock,
+    finder). Tum customer workspace artik frontend/ altinda; tsc strict + vite
+    build temiz; 8 ekran gercek Chromium'da (Playwright) canli veriyle sifir
+    konsol hatasiyla dogrulandi. unique-stock/finder durust RFID-bekliyor bos-state.
+15. Siradaki: eski kok prototipin emekliye ayrilmasi (veya salt-demo olarak isaretlenmesi),
+    deployment (VPS + docker-compose), ve RFID icin cihaz bekleniyor (Faz 3).
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca
