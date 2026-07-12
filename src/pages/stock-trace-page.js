@@ -22,17 +22,30 @@ function getRequestedProductId() {
 
 function getStockTraceModel() {
   const requestedProductId = getRequestedProductId();
-  if (requestedProductId && stockTraceModels[requestedProductId]) {
-    return stockTraceModels[requestedProductId];
+  if (requestedProductId) {
+    // Bilinmeyen urun icin baska urunun ozetine dusmek yaniltici olur; bos-state gosterilir.
+    return stockTraceModels[requestedProductId] || null;
   }
 
   return window.DepoSaas.stockTraceModel || stockTraceFallbackModel;
 }
 
+function renderStockTraceEmptyState() {
+  return `
+    <section class="panel panel-main-detail" aria-labelledby="stock-trace-title">
+      <div class="panel-head panel-head--tight">
+        <div><h2 id="stock-trace-title">Stok detayi</h2><p>Bu urun icin stok ozeti kaydi bulunamadi.</p></div>
+        <div class="panel-head-actions"><a class="mini-action" href="./stocks.html">Stoklara don</a></div>
+      </div>
+    </section>
+  `;
+}
+
 function initStockTracePage() {
   const mount = document.getElementById('stock-trace-page');
   if (!mount || !renderStockTracePage) return;
-  mount.innerHTML = renderStockTracePage(getStockTraceModel());
+  const model = getStockTraceModel();
+  mount.innerHTML = model ? renderStockTracePage(model) : renderStockTraceEmptyState();
 }
 
 if (document.readyState === 'loading') {

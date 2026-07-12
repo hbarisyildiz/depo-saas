@@ -37,15 +37,16 @@ function getRequestedProductId() {
 function getProductFilterLabel(productId, rows) {
   if (!productId) return 'Tum urunler';
   const match = rows.find((item) => item.productId === productId);
-  return match ? match.productName : 'Tum urunler';
+  return match ? match.productName : 'Secili urun';
 }
 
 function buildUniqueStockModel(baseModel) {
   const requestedProductId = getRequestedProductId();
-  const filteredRows = requestedProductId
+  // Secili urunun tekil kaydi yoksa bos liste gosterilir; tum urunlere dusmek
+  // "Stoklar / Tekil stok" katman ayrimini bozar.
+  const rows = requestedProductId
     ? baseModel.rows.filter((item) => item.productId === requestedProductId)
     : baseModel.rows.slice();
-  const rows = filteredRows.length ? filteredRows : baseModel.rows.slice();
   const summaryLabel = 'Toplam ' + rows.length + ' tekil kayit';
 
   return {
@@ -54,7 +55,7 @@ function buildUniqueStockModel(baseModel) {
     summaryLabel: summaryLabel,
     filters: {
       ...baseModel.filters,
-      product: getProductFilterLabel(requestedProductId, rows),
+      product: getProductFilterLabel(requestedProductId, baseModel.rows),
     },
     rows: rows,
   };
@@ -122,7 +123,11 @@ function updateUniqueStockRows() {
   if (!body) return;
 
   if (!filteredRows.length) {
-    body.innerHTML = '<tr><td colspan="6">Filtrelerle eslesen tekil stok bulunmadi.</td></tr>';
+    const message =
+      uniqueStockModel.productId && !uniqueStockModel.rows.length
+        ? 'Bu urun icin tekil stok kaydi bulunmuyor.'
+        : 'Filtrelerle eslesen tekil stok bulunmadi.';
+    body.innerHTML = '<tr><td colspan="6">' + message + '</td></tr>';
     return;
   }
 

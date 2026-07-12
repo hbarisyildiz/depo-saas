@@ -115,7 +115,9 @@ window.DepoSaas = window.DepoSaas || {};
   }
 
   function normalizeStatusFilter(value) {
-    const normalized = (value || '').toString().trim().toLocaleLowerCase('tr-TR');
+    // ASCII anahtar kelime eslesmesi: tr-TR locale'i "I"yi noktasiz "i"ya cevirip
+    // "Incele" gibi girdileri kacirdigindan bilincli olarak locale'siz toLowerCase kullanilir.
+    const normalized = (value || '').toString().trim().toLowerCase();
 
     if (!normalized) return 'all';
     if (normalized === 'all' || normalized === 'tum durumlar') return 'all';
@@ -136,11 +138,13 @@ window.DepoSaas = window.DepoSaas || {};
       return 'attention';
     }
 
-    return value;
+    // Kontrat yalnizca all|active|attention tanimlar; taninmayan girdi backend'e sizmamali.
+    return 'all';
   }
 
   function normalizeRfidFilter(value) {
-    const normalized = (value || '').toString().trim().toLocaleLowerCase('tr-TR');
+    // "RFID'li" gibi girdilerde tr-TR locale'i "RFID" -> "rfıd" urettigi icin locale'siz kullanilir.
+    const normalized = (value || '').toString().trim().toLowerCase();
 
     if (!normalized) return 'all';
     if (normalized === 'all' || normalized === 'tumu') return 'all';
@@ -148,7 +152,8 @@ window.DepoSaas = window.DepoSaas || {};
     if (normalized === 'manual' || normalized === "rfid'siz" || normalized === 'rfidsiz') return 'manual';
     if (normalized === 'mixed' || normalized === 'karisik') return 'mixed';
 
-    return value;
+    // Kontrat yalnizca all|tagged|manual|mixed tanimlar; taninmayan girdi backend'e sizmamali.
+    return 'all';
   }
 
   async function fetchStockSummary(filters, options) {

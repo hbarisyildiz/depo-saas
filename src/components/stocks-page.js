@@ -1,16 +1,23 @@
 window.DepoSaas = window.DepoSaas || {};
 
+const escapeStocksHtml =
+  window.DepoSaas.escapeHtml ||
+  function escapeStocksHtmlFallback(value) {
+    return value === null || value === undefined ? '' : String(value);
+  };
+
 function renderStocksRowsMarkup(items, selectedId) {
+  const esc = escapeStocksHtml;
   return items
     .map(
       (item) => `
-        <tr data-stock-id="${item.id}" class="${item.id === selectedId ? 'is-selected' : ''}">
-          <td><strong>${item.productName}</strong></td>
-          <td>${item.quantity}</td>
-          <td><span class="status-pill ${item.statusTone}">${item.status}</span></td>
-          <td>${item.lastSeenLocation}</td>
-          <td>${item.rfidDistribution}</td>
-          <td>${item.lastMovementAt}</td>
+        <tr data-stock-id="${esc(item.id)}" class="${item.id === selectedId ? 'is-selected' : ''}">
+          <td><strong>${esc(item.productName)}</strong></td>
+          <td>${esc(item.quantity)}</td>
+          <td><span class="status-pill ${esc(item.statusTone)}">${esc(item.status)}</span></td>
+          <td>${esc(item.lastSeenLocation)}</td>
+          <td>${esc(item.rfidDistribution)}</td>
+          <td>${esc(item.lastMovementAt)}</td>
         </tr>
       `,
     )
@@ -18,7 +25,7 @@ function renderStocksRowsMarkup(items, selectedId) {
 }
 
 function renderStockWarningsMarkup(items) {
-  return items.map((item) => `<li>${item}</li>`).join('');
+  return items.map((item) => `<li>${escapeStocksHtml(item)}</li>`).join('');
 }
 
 function renderStocksOptionList(items, key) {
@@ -29,7 +36,7 @@ function renderStocksOptionList(items, key) {
       const label = item && item[key] ? item[key] : '';
       if (!label || label === '-' || seen[label]) return '';
       seen[label] = true;
-      return `<option value="${label}"></option>`;
+      return `<option value="${escapeStocksHtml(label)}"></option>`;
     })
     .join('');
 }
@@ -104,16 +111,17 @@ window.DepoSaas.renderStocksRows = function renderStocksRows(items, selectedId) 
 };
 
 window.DepoSaas.renderStockSide = function renderStockSide(item) {
+  const esc = escapeStocksHtml;
   const productQuery = item && item.productId ? '?productId=' + encodeURIComponent(item.productId) : '';
   return `
     <section class="detail-section detail-section--tight detail-section--first">
-      <h3>${item.productName}</h3>
+      <h3>${esc(item.productName)}</h3>
         <div class="detail-grid detail-grid--single">
-          <article class="detail-metric"><span>Mevcut adet</span><strong>${item.quantity}</strong></article>
-          <article class="detail-metric"><span>Alan ozeti</span><strong>${item.lastSeenLocation}</strong></article>
-          <article class="detail-metric"><span>RFID'li / RFID'siz</span><strong>${item.rfidDistribution}</strong></article>
-          <article class="detail-metric"><span>Son giris</span><strong>${item.lastInboundAt}</strong></article>
-          <article class="detail-metric"><span>Son cikis</span><strong>${item.lastOutboundAt}</strong></article>
+          <article class="detail-metric"><span>Mevcut adet</span><strong>${esc(item.quantity)}</strong></article>
+          <article class="detail-metric"><span>Alan ozeti</span><strong>${esc(item.lastSeenLocation)}</strong></article>
+          <article class="detail-metric"><span>RFID'li / RFID'siz</span><strong>${esc(item.rfidDistribution)}</strong></article>
+          <article class="detail-metric"><span>Son giris</span><strong>${esc(item.lastInboundAt)}</strong></article>
+          <article class="detail-metric"><span>Son cikis</span><strong>${esc(item.lastOutboundAt)}</strong></article>
         </div>
     </section>
     <section class="detail-section detail-section--tight"><h3>Uyarilar</h3><ul class="compact-list">${renderStockWarningsMarkup(item.warnings)}</ul></section>

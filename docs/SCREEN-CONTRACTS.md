@@ -52,10 +52,12 @@ These contracts define the SaaS-facing workspaces that sit on top of the real `d
 ### Stoklar
 - productName
 - quantity
-- status
-- lastSeenLocation
-- hasRfid
+- status (attention tabanli)
+- areaLabel (UI etiketi: `Alan ozeti`)
+- rfidSummary (taggedQuantity / manualQuantity dagilimi)
 - lastMovementAt
+
+Not: baglayici alan listesi [STOCK-SUMMARY-CONTRACT.md](./STOCK-SUMMARY-CONTRACT.md) icindedir.
 
 ### Urunler
 - productName

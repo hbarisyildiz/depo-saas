@@ -1,6 +1,6 @@
 # Session Handoff
 
-Son guncelleme: 2026-04-21
+Son guncelleme: 2026-07-12
 
 Bu dosya, `depo-saas` projesi ayri bir IDE/pencere olarak acildiginda prompt gecmisi olmadan da calismaya devam etmek icin hazirlandi.
 
@@ -156,12 +156,22 @@ Onemli commitler:
 - `197194a` Create SaaS prototype and fix stocks page rendering
 - `bfd3258` Migrate customer workflow screens into shared app structure
 - `b42b106` Clarify stock layers and add shared platform shell
+- `6ec1d40` Wire stocks screen to stock-summary adapter and thread productId across screens
+- `cc8271a` Add product roadmap synthesizing depo review, depo-saas review and market research
 
 Not:
 
 - `b42b106` sonrasi platform icin eklenen ust akis cubugu begenilmedi ve geri cikarildi.
 - Yani su an hedef durum: global platform flow bar yok.
 - Customer tarafinda ortak sol menu var.
+- `6ec1d40` ile `Stoklar` ekrani `src/data/stock-summary-api.js` adapter'i uzerinden
+  `GET /inventory/stock-summary` endpoint'ine baglanmaya hazir hale geldi
+  (endpoint yoksa statik veriye fallback yapar).
+- 2026-07-12 itibariyla stratejik plan [ROADMAP.md](./ROADMAP.md) icindedir;
+  yeni ise baslamadan once o dosya okunmalidir. Ozet kararlar: `depo` donduruldu
+  (kod degil desen/sema tasinir), resmi backend `depo-saas` icinde sifirdan kurulacak,
+  frontend ayni fazda gercek build'li yapiya gececek, RFID dilimi cihazlar
+  teslim alininca baslar, pilot musteri buyuk bir depo.
 
 ## 8. Calisma ilkesi
 
@@ -188,21 +198,24 @@ Bu durumda:
 
 Ozellikle son turda degisen alanlar:
 
-- `finder` metinleri
-- `stock-trace` metinleri
-- platform shell'in kaldirilmasi
-- docs backlog dosyalari
+- `Stoklar` ekraninin adapter katmani ve filtre/state yonetimi
+- `productId` gecisleri (stocks -> unique-stock / stock-trace)
+- Faz 0 hijyen duzeltmeleri (abort yarisi, bos-state'ler, escapeHtml, olu kod)
+- [ROADMAP.md](./ROADMAP.md) eklenmesi ve dokuman senkronu
 
 ## 10. Bir sonraki mantikli teknik adimlar
 
-Sira onerisi:
+Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 
-1. Customer ve platform prototipini gorsel olarak dondur
-2. Data contractlari netlestir
-3. `depo` backend ile ilk read-only summary endpoint baglantilarini planla
-4. Ilk baglanacak endpoint olarak `GET /inventory/stock-summary` ile basla
-5. Sonra `GET /inventory/stock-summary/:productId`
-6. Sonra `GET /customer/dashboard-summary`
+1. Faz 0 (hijyen) tamamlandi — 2026-07-12
+2. Faz 1: `backend/` iskeleti (NestJS + Postgres + migration + tenants/users + RLS FORCE)
+3. Faz 1 devami: products CRUD -> movements/inventory -> `GET /inventory/stock-summary`
+4. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
+5. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
+6. Faz 3: RFID dilimi — cihazlar teslim alininca
+
+Not: Eski plandaki "endpoint'i `depo` backend'ine yaz" adimi ROADMAP karari K1/K2 ile
+degisti; endpoint yeni `depo-saas` backend'ine yazilacak.
 
 ## 11. Yeni birisi projeye girerse neyi bilmeli
 

@@ -5,6 +5,7 @@ Official repository for the new package-based RFID + WMS SaaS product.
 ## Open first
 - [START-HERE.md](./START-HERE.md)
 - [docs/SESSION-HANDOFF.md](./docs/SESSION-HANDOFF.md)
+- [docs/ROADMAP.md](./docs/ROADMAP.md)
 - [docs/PRODUCT-TARGET.md](./docs/PRODUCT-TARGET.md)
 - [docs/REPO-ROLES.md](./docs/REPO-ROLES.md)
 
@@ -54,10 +55,17 @@ Official repository for the new package-based RFID + WMS SaaS product.
 - shared files now live under `src/` for data, components, and pages
 - customer workspace nav and customer context are now shared instead of duplicated per page
 - customer flow now includes a dedicated `Tekil stok` layer between product cards and stock summaries
+- `Stocks` screen is wired to a real API adapter (`src/data/stock-summary-api.js`) for
+  `GET /inventory/stock-summary`, with static-data fallback until the backend exists
+- `productId` is threaded from `Stocks` into `Unique stock` and `Stock trace` via query string
+- strategic plan and phase order now live in [docs/ROADMAP.md](./docs/ROADMAP.md)
 - current prototype coverage is strongest for `Platform Workspace` and `Customer Workspace`
 - `Operator Workspace` still needs a dedicated simplified shell and its own screen contracts
 
 ## Real app slices
+- `src/lib/html.js`
+- `src/data/stock-summary-api.js`
+- `customer-shell.js`
 - `src/data/customers.js`
 - `src/components/customer-detail-panel.js`
 - `src/pages/customers-page.js`

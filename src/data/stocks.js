@@ -1,8 +1,9 @@
-window.DepoSaas = window.DepoSaas || {};
+﻿window.DepoSaas = window.DepoSaas || {};
 
 window.DepoSaas.stocks = [
   {
     id: 'ilc-001',
+    productId: 'ilc-001',
     productName: 'Ates dusurucu surup',
     quantity: '124',
     status: 'Depoda',
@@ -16,6 +17,7 @@ window.DepoSaas.stocks = [
   },
   {
     id: 'vet-114',
+    productId: 'vet-114',
     productName: 'Kedi vitamin damlasi',
     quantity: '48',
     status: 'Depoda',
@@ -29,6 +31,7 @@ window.DepoSaas.stocks = [
   },
   {
     id: 'srf-022',
+    productId: 'srf-022',
     productName: 'Eldiven kutusu',
     quantity: '16',
     status: 'Azalmis',
@@ -42,6 +45,7 @@ window.DepoSaas.stocks = [
   },
   {
     id: 'srf-104',
+    productId: 'srf-104',
     productName: 'Serum seti',
     quantity: '0',
     status: 'Cikis yapmis',

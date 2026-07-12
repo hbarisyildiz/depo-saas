@@ -92,9 +92,11 @@ These are the smallest useful endpoints for binding the `BASIC` customer workspa
   `barcode`
   `quantity`
   `status`
-  `hasRfid`
-  `lastSeenLocation`
-  `lastMovementAt`
+  `rfidSummary` (taggedQuantity / manualQuantity)
+  `traceSummary.areaLabel`
+  `traceSummary.lastMovementAt`
+
+  Not: guncel ve baglayici alan listesi icin [STOCK-SUMMARY-CONTRACT.md](./STOCK-SUMMARY-CONTRACT.md) esas alinir.
 - likely sources:
   `products`, `inventory`, `tag_states`, `movement_logs`
 - likely implementation base:
