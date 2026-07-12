@@ -30,15 +30,23 @@ function getStockTraceModel() {
   return window.DepoSaas.stockTraceModel || stockTraceFallbackModel;
 }
 
-function renderStockTraceEmptyState() {
+function renderStockTraceEmptyState(message, actionHref, actionLabel) {
+  const text = message || 'Bu urun icin stok ozeti kaydi bulunamadi.';
+  const href = actionHref || './stocks.html';
+  const label = actionLabel || 'Stoklara don';
   return `
     <section class="panel panel-main-detail" aria-labelledby="stock-trace-title">
       <div class="panel-head panel-head--tight">
-        <div><h2 id="stock-trace-title">Stok detayi</h2><p>Bu urun icin stok ozeti kaydi bulunamadi.</p></div>
-        <div class="panel-head-actions"><a class="mini-action" href="./stocks.html">Stoklara don</a></div>
+        <div><h2 id="stock-trace-title">Stok detayi</h2><p>${text}</p></div>
+        <div class="panel-head-actions"><a class="mini-action" href="${href}">${label}</a></div>
       </div>
     </section>
   `;
+}
+
+function hasAuthToken() {
+  const auth = window.DepoSaas.auth;
+  return Boolean(auth && auth.getToken && auth.getToken());
 }
 
 function formatTraceDate(value) {
@@ -74,7 +82,9 @@ function mapDetailToTraceModel(detail) {
       'Bu ekran tek bir birimi degil, secili urunun stok ozetini gosterir.',
       'Alan ozeti son hareket baglamidir; tum stokun tek yerde oldugu anlamina gelmez.',
     ],
-    timeline: (detail.recentMovements || []).map(function (m) {
+    timeline: !(detail.recentMovements || []).length
+      ? [{ time: '-', note: 'Bu urun icin henuz hareket kaydi bulunmuyor. Giris / cikis ekranindan ilk hareketi olusturabilirsiniz.' }]
+      : (detail.recentMovements || []).map(function (m) {
       const direction = m.type === 'in' ? 'Giris' : 'Cikis';
       const location = m.locationLabel ? ' (' + m.locationLabel + ')' : '';
       return {
@@ -120,7 +130,19 @@ async function initStockTracePage() {
   }
 
   const model = getStockTraceModel();
-  mount.innerHTML = model ? renderStockTracePage(model) : renderStockTraceEmptyState();
+  if (model) {
+    mount.innerHTML = renderStockTracePage(model);
+    return;
+  }
+
+  // UUID'li gercek urun ama oturum yok: yaniltici "kayit yok" yerine girise yonlendir.
+  mount.innerHTML = !hasAuthToken()
+    ? renderStockTraceEmptyState(
+        'Bu urunun detayini gormek icin giris yapmalisiniz.',
+        './login.html',
+        'Giris yap',
+      )
+    : renderStockTraceEmptyState();
 }
 
 if (document.readyState === 'loading') {
