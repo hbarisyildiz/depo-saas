@@ -1,6 +1,6 @@
 # Stock Summary Contract
 
-Son guncelleme: 2026-04-21
+Son guncelleme: 2026-07-12 (Bolum 11 eklendi; liste endpoint'i degismedi)
 
 Bu dokuman, `depo-saas` prototipindeki `Stoklar` ve `Stok detayi` ekranlarini gercek `depo` backend'ine baglamak icin ilk uygulanacak read-only endpoint sozlesmesini dondurur.
 
@@ -307,3 +307,35 @@ arasindaki ayrim korunur.
 Ilk gercek backend baglama adimi olarak uygulanacak endpoint:
 
 - `GET /inventory/stock-summary`
+
+## 11. Detay endpoint'i: GET /inventory/stock-summary/:productId
+
+`Stok detayi` ekranini besler. Ayni semantik kurallar gecerlidir: urun seviyesi ozet,
+tekil EPC yok.
+
+Response: liste satiri modelinin AYNISI + su ekler:
+
+```json
+{
+  ...liste satiri alanlari,
+  "firstMovementAt": "2026-03-18T08:42:00.000Z",
+  "recentMovements": [
+    {
+      "id": "...",
+      "type": "in",
+      "quantity": 10,
+      "quantityChange": 10,
+      "locationLabel": "Ana raf",
+      "note": null,
+      "occurredAt": "2026-07-12T09:00:00.000Z"
+    }
+  ]
+}
+```
+
+Kurallar:
+
+- `recentMovements` en yeni 10 hareket (occurredAt azalan); audit sayfalamasi
+  `GET /movements?productId=...` isidir
+- olmayan / baska tenant'in / arsivlenmis urunu icin 404
+- `firstMovementAt` hic hareket yoksa null

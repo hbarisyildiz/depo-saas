@@ -1,5 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { TenantDbService } from '../database/tenant-db.service';
+import { Movement } from '../movements/movement.entity';
 import { ListStockSummaryDto } from './dto/list-stock-summary.dto';
 
 const DEFAULT_LIMIT = 20;
@@ -115,6 +116,77 @@ export class StockSummaryService {
       return {
         items: rows.map((row) => this.mapRow(row)),
         page: { limit, offset, hasMore: offset + rows.length < total, total },
+      };
+    });
+  }
+
+  async detail(tenantId: string, productId: string) {
+    return this.tenantDb.run(tenantId, async (manager) => {
+      const rows: StockSummaryRawRow[] = await manager.query(
+        `
+          SELECT p.id AS product_id, p.name AS product_name, p.product_code,
+                 p.barcode, p.category, p.unit, p.rfid_policy,
+                 COALESCE(i.quantity, 0)::int AS quantity,
+                 lm.area_label, lm.last_movement_at,
+                 li.last_inbound_at, lo.last_outbound_at
+          FROM products p
+          LEFT JOIN inventory i ON i.product_id = p.id
+          LEFT JOIN LATERAL (
+            SELECT m.occurred_at AS last_movement_at,
+                   (
+                     SELECT m2.location_label FROM movements m2
+                     WHERE m2.product_id = p.id AND m2.location_label IS NOT NULL
+                     ORDER BY m2.occurred_at DESC LIMIT 1
+                   ) AS area_label
+            FROM movements m
+            WHERE m.product_id = p.id
+            ORDER BY m.occurred_at DESC LIMIT 1
+          ) lm ON true
+          LEFT JOIN LATERAL (
+            SELECT m.occurred_at AS last_inbound_at FROM movements m
+            WHERE m.product_id = p.id AND m.type = 'in'
+            ORDER BY m.occurred_at DESC LIMIT 1
+          ) li ON true
+          LEFT JOIN LATERAL (
+            SELECT m.occurred_at AS last_outbound_at FROM movements m
+            WHERE m.product_id = p.id AND m.type = 'out'
+            ORDER BY m.occurred_at DESC LIMIT 1
+          ) lo ON true
+          WHERE p.status = 'active' AND p.id = $1
+        `,
+        [productId],
+      );
+
+      if (!rows.length) {
+        throw new NotFoundException('Urun bulunamadi.');
+      }
+
+      const firstRows: Array<{ first_movement_at: Date | null }> =
+        await manager.query(
+          `SELECT min(occurred_at) AS first_movement_at FROM movements WHERE product_id = $1`,
+          [productId],
+        );
+
+      const recentMovements = await manager
+        .getRepository(Movement)
+        .createQueryBuilder('movement')
+        .where('movement.product_id = :productId', { productId })
+        .orderBy('movement.occurred_at', 'DESC')
+        .take(10)
+        .getMany();
+
+      return {
+        ...this.mapRow(rows[0]),
+        firstMovementAt: firstRows[0].first_movement_at,
+        recentMovements: recentMovements.map((movement) => ({
+          id: movement.id,
+          type: movement.type,
+          quantity: movement.quantity,
+          quantityChange: movement.quantityChange,
+          locationLabel: movement.locationLabel,
+          note: movement.note,
+          occurredAt: movement.occurredAt,
+        })),
       };
     });
   }

@@ -129,6 +129,42 @@ describe('Stock summary (e2e)', () => {
     await app.close();
   });
 
+  it('detay endpoint kontrata uygun doner (Bolum 11)', async () => {
+    const list = await request(app.getHttpServer())
+      .get('/inventory/stock-summary?search=SUM-A')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200);
+    const productId = (list.body as SummaryResponse).items[0].productId;
+
+    const detail = await request(app.getHttpServer())
+      .get(`/inventory/stock-summary/${productId}`)
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200);
+    const body = detail.body as SummaryRow & {
+      firstMovementAt: string | null;
+      recentMovements: Array<{ type: string; quantityChange: number }>;
+    };
+
+    expect(body.quantity).toBe(7);
+    expect(body.traceSummary.areaLabel).toBe('Ana raf');
+    expect(body.firstMovementAt).toBeTruthy();
+    expect(body.recentMovements).toHaveLength(2);
+    expect(body.recentMovements[0].type).toBe('out');
+    expect(body.recentMovements[0].quantityChange).toBe(-3);
+
+    // Baska tenant ayni urunu goremez
+    await request(app.getHttpServer())
+      .get(`/inventory/stock-summary/${productId}`)
+      .set('Authorization', `Bearer ${otherToken}`)
+      .expect(404);
+
+    // Gecersiz uuid 400
+    await request(app.getHttpServer())
+      .get('/inventory/stock-summary/gecersiz-id')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(400);
+  });
+
   it('kontrata uygun satirlar doner (quantity, trace, rfid, attention)', async () => {
     const response = await request(app.getHttpServer())
       .get('/inventory/stock-summary')

@@ -223,7 +223,10 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
    (localStorage oturumu) + api-config.js; stocks.html artik token'li fetch ile gercek
    endpoint'ten okuyor, token yoksa/401'de demo fallback korunuyor; customer context
    login sonrasi gercek tenant adini gosteriyor
-7. Siradaki: Vite + TS gecisi (once Stoklar) ve `GET /inventory/stock-summary/:productId`
+7. Faz 1 / Dilim 6 tamamlandi — `GET /inventory/stock-summary/:productId`
+   (kontrat Bolum 11): liste satiri modeli + firstMovementAt + son 10 hareket;
+   yanlis tenant/olmayan urun 404. Stok detayi ekraninin veri kaynagi hazir.
+8. Siradaki: stock-trace.html'i detay endpoint'ine baglamak ve Vite + TS gecisi
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca
