@@ -1,14 +1,16 @@
 import { escapeHtml } from '../lib/html';
 import { getTenant } from '../lib/auth';
 
+// migrated=false olan ekranlar Vite'a tasinana kadar menude pasif gosterilir;
+// tasinan her ekranda bayrak true yapilir (vite.config.ts girisiyle birlikte).
 const NAV_LINKS = [
-  { key: 'home', href: './customer-home.html', label: 'Mini dashboard' },
-  { key: 'stocks', href: './stocks.html', label: 'Stoklar' },
-  { key: 'units', href: './unique-stock.html', label: 'Tekil stok' },
-  { key: 'products', href: './products.html', label: 'Urunler' },
-  { key: 'entry', href: './entry-exit.html', label: 'Giris / cikis' },
-  { key: 'count', href: './quick-count.html', label: 'Hizli sayim' },
-  { key: 'trace', href: './finder.html', label: 'Son gorulme' },
+  { key: 'home', href: './customer-home.html', label: 'Mini dashboard', migrated: false },
+  { key: 'stocks', href: './stocks.html', label: 'Stoklar', migrated: true },
+  { key: 'units', href: './unique-stock.html', label: 'Tekil stok', migrated: false },
+  { key: 'products', href: './products.html', label: 'Urunler', migrated: false },
+  { key: 'entry', href: './entry-exit.html', label: 'Giris / cikis', migrated: false },
+  { key: 'count', href: './quick-count.html', label: 'Hizli sayim', migrated: false },
+  { key: 'trace', href: './finder.html', label: 'Son gorulme', migrated: false },
 ];
 
 export function initCustomerShell(): void {
@@ -26,9 +28,10 @@ export function initCustomerShell(): void {
         <small>${escapeHtml(packageLabel)}</small>
       </div>
       <nav class="customer-nav__links">
-        ${NAV_LINKS.map(
-          (link) =>
-            `<a class="nav-link ${activeNav === link.key ? 'is-active' : ''}" href="${link.href}">${link.label}</a>`,
+        ${NAV_LINKS.map((link) =>
+          link.migrated
+            ? `<a class="nav-link ${activeNav === link.key ? 'is-active' : ''}" href="${link.href}">${link.label}</a>`
+            : `<span class="nav-link" style="opacity: 0.45; cursor: default;" title="Bu ekran yeni arayuze tasiniyor">${link.label} <small>(yakinda)</small></span>`,
         ).join('')}
       </nav>
     `;

@@ -4,6 +4,8 @@ import { defineConfig } from 'vite';
 // Cok sayfali yapi (MPA): mevcut prototipin sayfa-basina-HTML modeli korunur.
 // Yeni ekran tasindikca buraya girdi eklenir.
 export default defineConfig({
+  // MPA: bilinmeyen yol index.html'e (oradan login'e) dusmesin, 404 versin.
+  appType: 'mpa',
   server: { port: 5173 },
   build: {
     rollupOptions: {
