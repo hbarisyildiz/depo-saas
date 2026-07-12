@@ -242,7 +242,11 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 12. Faz 1 / Dilim 11 tamamlandi — products.html PRODUCTS API'sine bagli: liste +
     arama/durum filtresi canli, yan panel gercek olustur/duzenle/arsivle formu
     (owner; member 403 mesaji gorur). Tum musteri ana ekranlari artik canli.
-13. Siradaki: Vite + TS gecisi (Faz 1'in son is kolu)
+13. Faz 1 / Dilim 12 basladi — frontend/ altinda Vite + TS (MPA) kuruldu:
+    lib (api/auth/html/format) + customer-shell + login + Stoklar tasindi,
+    strict TS ile build yesil. Dev: http://localhost:5173 (statik prototip 4173'te).
+14. Siradaki: kalan ekranlarin Vite'a tasinmasi (home, products, entry-exit,
+    quick-count, stock-trace) ve eski prototipin emekliye ayrilmasi
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca
