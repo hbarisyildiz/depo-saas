@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
+import { InventoryModule } from './inventory/inventory.module';
 import { MovementsModule } from './movements/movements.module';
 import { InventoryItem } from './movements/inventory.entity';
 import { Movement } from './movements/movement.entity';
@@ -37,6 +38,7 @@ function validateEnv(config: Record<string, unknown>) {
     AuthModule,
     ProductsModule,
     MovementsModule,
+    InventoryModule,
   ],
   controllers: [AppController],
 })

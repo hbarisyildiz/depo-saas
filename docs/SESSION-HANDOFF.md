@@ -215,7 +215,12 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 4. Faz 1 / Dilim 3 tamamlandi — movements + inventory ([MOVEMENTS-CONTRACT.md](./MOVEMENTS-CONTRACT.md)):
    append-only hareket kaydi (DB seviyesinde UPDATE/DELETE grant'siz), atomik stok
    guncelleme, negatif stok yasagi, member yazabilir; 6 e2e test
-5. Siradaki: `GET /inventory/stock-summary` dilimi (kontrat hazir: STOCK-SUMMARY-CONTRACT.md)
+5. Faz 1 / Dilim 4 tamamlandi — `GET /inventory/stock-summary`
+   ([STOCK-SUMMARY-CONTRACT.md](./STOCK-SUMMARY-CONTRACT.md)): quantity inventory'den,
+   traceSummary movements'tan (lateral join), attention basit kural (stok 0 -> review).
+   RFID oncesi kisit: rfidSummary hep manual; tagged/mixed filtreleri bos doner.
+6. Siradaki: frontend baglama dilimi — login ekrani + token'li fetch + stocks.html'in
+   adapter'ini gercek endpoint'e (http://localhost:3001) baglamak; sonra Vite + TS gecisi
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca
