@@ -1,11 +1,13 @@
 window.DepoSaas = window.DepoSaas || {};
 
 const uniqueStockFallbackModel = {
+  productId: '',
   summaryLabel: 'Toplam 1 tekil kayit',
   filters: { product: 'Tum urunler', rfidMode: 'Tumu', area: 'Tum alanlar' },
   rows: [
     {
       id: 'unit-001',
+      productId: 'srf-104',
       productName: 'Serum seti',
       unitCode: 'SRF-104-001',
       epc: 'E280-1170-0000-2048-5931-4001',
@@ -22,40 +24,157 @@ const uniqueStockFallbackModel = {
   ],
 };
 
-const uniqueStockModel = window.DepoSaas.uniqueStockModel || uniqueStockFallbackModel;
+const sourceUniqueStockModel = window.DepoSaas.uniqueStockModel || uniqueStockFallbackModel;
 const renderUniqueStockLayout = window.DepoSaas.renderUniqueStockLayout;
 const renderUniqueStockRows = window.DepoSaas.renderUniqueStockRows;
 const renderUniqueStockSide = window.DepoSaas.renderUniqueStockSide;
 
+function getRequestedProductId() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('productId') || '';
+}
+
+function getProductFilterLabel(productId, rows) {
+  if (!productId) return 'Tum urunler';
+  const match = rows.find((item) => item.productId === productId);
+  return match ? match.productName : 'Tum urunler';
+}
+
+function buildUniqueStockModel(baseModel) {
+  const requestedProductId = getRequestedProductId();
+  const filteredRows = requestedProductId
+    ? baseModel.rows.filter((item) => item.productId === requestedProductId)
+    : baseModel.rows.slice();
+  const rows = filteredRows.length ? filteredRows : baseModel.rows.slice();
+  const summaryLabel = 'Toplam ' + rows.length + ' tekil kayit';
+
+  return {
+    ...baseModel,
+    productId: requestedProductId,
+    summaryLabel: summaryLabel,
+    filters: {
+      ...baseModel.filters,
+      product: getProductFilterLabel(requestedProductId, rows),
+    },
+    rows: rows,
+  };
+}
+
+const uniqueStockModel = buildUniqueStockModel(sourceUniqueStockModel);
+
 let selectedId = uniqueStockModel.rows[0] ? uniqueStockModel.rows[0].id : null;
+let filteredRows = uniqueStockModel.rows.slice();
+
+function normalizeText(value) {
+  return (value || '').toString().trim().toLocaleLowerCase('tr-TR');
+}
+
+function getProductSearchValue() {
+  const input = document.getElementById('unique-stock-product-search');
+  return input ? input.value : '';
+}
+
+function getRfidFilterValue() {
+  const input = document.getElementById('unique-stock-rfid-filter');
+  return input ? input.value : '';
+}
+
+function getAreaFilterValue() {
+  const input = document.getElementById('unique-stock-area-filter');
+  return input ? input.value : '';
+}
+
+function applyUniqueStockFilters() {
+  const productSearch = normalizeText(getProductSearchValue());
+  const rfidFilter = normalizeText(getRfidFilterValue());
+  const areaFilter = normalizeText(getAreaFilterValue());
+
+  filteredRows = uniqueStockModel.rows.filter(function (item) {
+    const matchesProduct =
+      !productSearch ||
+      normalizeText(item.productName).indexOf(productSearch) >= 0 ||
+      normalizeText(item.unitCode).indexOf(productSearch) >= 0 ||
+      normalizeText(item.barcode).indexOf(productSearch) >= 0;
+    const matchesRfid =
+      !rfidFilter || normalizeText(item.trackingType).indexOf(rfidFilter) >= 0;
+    const matchesArea = !areaFilter || normalizeText(item.area).indexOf(areaFilter) >= 0;
+
+    return matchesProduct && matchesRfid && matchesArea;
+  });
+
+  if (!filteredRows.some((item) => item.id === selectedId)) {
+    selectedId = filteredRows[0] ? filteredRows[0].id : null;
+  }
+}
+
+function updateSummaryMeta() {
+  const meta = document.querySelector('.panel-units-main .panel-meta');
+  if (!meta) return;
+  meta.textContent = 'Toplam ' + filteredRows.length + ' tekil kayit';
+}
 
 function getSelectedUnit() {
-  return uniqueStockModel.rows.find((item) => item.id === selectedId) || uniqueStockModel.rows[0];
+  return filteredRows.find((item) => item.id === selectedId) || filteredRows[0] || null;
 }
 
 function updateUniqueStockRows() {
   const body = document.getElementById('unique-stock-body');
   if (!body) return;
-  body.innerHTML = renderUniqueStockRows(uniqueStockModel.rows, selectedId);
+
+  if (!filteredRows.length) {
+    body.innerHTML = '<tr><td colspan="6">Filtrelerle eslesen tekil stok bulunmadi.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = renderUniqueStockRows(filteredRows, selectedId);
 }
 
 function updateUniqueStockSide() {
   const side = document.getElementById('unique-stock-side-card');
   if (!side) return;
-  side.innerHTML = renderUniqueStockSide(getSelectedUnit());
+  const selectedUnit = getSelectedUnit();
+
+  if (!selectedUnit) {
+    side.innerHTML =
+      '<section class="detail-section detail-section--tight detail-section--first"><h3>Secili birim</h3><p>Filtrelerle eslesen tekil stok bulunmuyor.</p></section>';
+    return;
+  }
+
+  side.innerHTML = renderUniqueStockSide(selectedUnit);
+}
+
+function refreshUniqueStockPage() {
+  applyUniqueStockFilters();
+  updateSummaryMeta();
+  updateUniqueStockRows();
+  updateUniqueStockSide();
 }
 
 function bindUniqueStockEvents() {
   const body = document.getElementById('unique-stock-body');
+  const productSearch = document.getElementById('unique-stock-product-search');
+  const rfidFilter = document.getElementById('unique-stock-rfid-filter');
+  const areaFilter = document.getElementById('unique-stock-area-filter');
   if (!body || body.dataset.bound === 'true') return;
 
   body.addEventListener('click', function (event) {
     const row = event.target.closest('[data-unit-id]');
     if (!row) return;
     selectedId = row.getAttribute('data-unit-id');
-    updateUniqueStockRows();
-    updateUniqueStockSide();
+    refreshUniqueStockPage();
   });
+
+  if (productSearch) {
+    productSearch.addEventListener('input', refreshUniqueStockPage);
+  }
+
+  if (rfidFilter) {
+    rfidFilter.addEventListener('input', refreshUniqueStockPage);
+  }
+
+  if (areaFilter) {
+    areaFilter.addEventListener('input', refreshUniqueStockPage);
+  }
 
   body.dataset.bound = 'true';
 }
@@ -65,9 +184,8 @@ function initUniqueStockPage() {
   if (!mount || !renderUniqueStockLayout || !renderUniqueStockRows || !renderUniqueStockSide) return;
 
   mount.innerHTML = renderUniqueStockLayout(uniqueStockModel);
-  updateUniqueStockRows();
-  updateUniqueStockSide();
   bindUniqueStockEvents();
+  refreshUniqueStockPage();
 }
 
 if (document.readyState === 'loading') {

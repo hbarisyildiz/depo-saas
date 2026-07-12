@@ -77,6 +77,7 @@ window.DepoSaas.renderProductsRows = function renderProductsRows(items, selected
 };
 
 window.DepoSaas.renderProductSide = function renderProductSide(product) {
+  const productQuery = product && product.id ? '?productId=' + encodeURIComponent(product.id) : '';
   return `
     <section class="detail-section detail-section--tight detail-section--first">
       <h3>${product.name}</h3>
@@ -161,8 +162,8 @@ window.DepoSaas.renderProductSide = function renderProductSide(product) {
     <section class="detail-section detail-section--tight">
       <h3>Hizli aksiyon</h3>
       <div class="action-stack">
-        <a class="row-action" href="./stocks.html">Stok ozetini ac</a>
-        <a class="row-action row-action--muted" href="./unique-stock.html">Tekil stoklari ac</a>
+        <a class="row-action" href="./stocks.html${productQuery}">Stok ozetini ac</a>
+        <a class="row-action row-action--muted" href="./unique-stock.html${productQuery}">Tekil stoklari ac</a>
         <button type="button" class="row-action" data-demo-action="Urun karti kaydedildi.">Karti kaydet</button>
         <button type="button" class="row-action row-action--muted" data-demo-action="Urun pasif duruma alindi.">Pasife al</button>
       </div>

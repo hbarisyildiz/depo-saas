@@ -77,6 +77,7 @@ window.DepoSaas.renderFinderRows = function renderFinderRows(items, selectedId) 
 };
 
 window.DepoSaas.renderFinderSide = function renderFinderSide(item) {
+  const productQuery = item && item.id ? '?productId=' + encodeURIComponent(item.id) : '';
   return `
     <section class="detail-section detail-section--tight detail-section--first">
       <h3>${item.product}</h3>
@@ -112,8 +113,8 @@ window.DepoSaas.renderFinderSide = function renderFinderSide(item) {
     <section class="detail-section detail-section--tight">
       <h3>Hizli aksiyon</h3>
       <div class="action-stack">
-        <a class="row-action" href="./stock-trace.html">Stok kartini ac</a>
-        <a class="row-action row-action--muted" href="./unique-stock.html">Tekil stoklari ac</a>
+        <a class="row-action" href="./stock-trace.html${productQuery}">Stok kartini ac</a>
+        <a class="row-action row-action--muted" href="./unique-stock.html${productQuery}">Tekil stoklari ac</a>
         <a class="row-action row-action--muted" href="./quick-count.html">Hizli sayimi ac</a>
       </div>
     </section>

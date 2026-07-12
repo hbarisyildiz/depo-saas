@@ -21,24 +21,70 @@ function renderStockWarningsMarkup(items) {
   return items.map((item) => `<li>${item}</li>`).join('');
 }
 
+function renderStocksOptionList(items, key) {
+  const seen = {};
+
+  return items
+    .map(function (item) {
+      const label = item && item[key] ? item[key] : '';
+      if (!label || label === '-' || seen[label]) return '';
+      seen[label] = true;
+      return `<option value="${label}"></option>`;
+    })
+    .join('');
+}
+
 window.DepoSaas.renderStocksLayout = function renderStocksLayout() {
+  const sourceItems = (window.DepoSaas && window.DepoSaas.stocks) || [];
   return `
     <section class="panel panel-main-detail panel-stocks-main" aria-labelledby="stocks-title">
       <div class="panel-head panel-head--tight">
         <div><h2 id="stocks-title">Canli stok</h2><p>Urun, adet, son gorulen yer ve dikkat gereken sade durum bilgisi</p></div>
         <div class="panel-head-actions">
-          <div class="panel-meta">9.420 adet stok</div>
+          <div class="panel-meta" id="stocks-total-meta">-</div>
           <a class="mini-action mini-action--strong" href="./entry-exit.html">Giris / cikis ac</a>
         </div>
       </div>
       <div class="products-toolbar stocks-toolbar">
-        <input type="text" value="" placeholder="Urun, kod veya barkod ara" />
-        <select><option>Tum durumlar</option><option>Depoda</option><option>Dikkat gereken</option><option>Cikis yapmis</option></select>
-        <select><option>Tum alanlar</option><option>Ana raf</option><option>Ilac dolabi</option><option>Arka oda</option></select>
+        <input type="text" value="" placeholder="Urun / kod / barkod" id="stocks-search-input" />
+        <input
+          type="text"
+          id="stocks-status-filter"
+          list="stocks-status-options"
+          placeholder="Durum"
+        />
+        <datalist id="stocks-status-options">
+          <option value="Aktif"></option>
+          <option value="Dikkat gereken"></option>
+          <option value="Guncel"></option>
+          <option value="Review"></option>
+          <option value="Attention"></option>
+        </datalist>
+        <input
+          type="text"
+          id="stocks-location-filter"
+          list="stocks-location-options"
+          placeholder="Alan"
+        />
+        <datalist id="stocks-location-options">${renderStocksOptionList(sourceItems, 'lastSeenLocation')}</datalist>
+        <input
+          type="text"
+          id="stocks-rfid-filter"
+          list="stocks-rfid-options"
+          placeholder="RFID"
+        />
+        <datalist id="stocks-rfid-options">
+          <option value="RFID'li"></option>
+          <option value="RFID'siz"></option>
+          <option value="Karisik"></option>
+          <option value="Tagged"></option>
+          <option value="Manual"></option>
+          <option value="Mixed"></option>
+        </datalist>
       </div>
       <div class="table-wrap table-wrap--compact">
         <table>
-          <thead><tr><th>Urun</th><th>Adet</th><th>Durum</th><th>Son gorulen yer</th><th>RFID'li / RFID'siz</th><th>Son hareket</th></tr></thead>
+          <thead><tr><th>Urun</th><th>Adet</th><th>Durum</th><th>Alan ozeti</th><th>RFID'li / RFID'siz</th><th>Son hareket</th></tr></thead>
           <tbody id="stocks-body"></tbody>
         </table>
       </div>
@@ -58,18 +104,19 @@ window.DepoSaas.renderStocksRows = function renderStocksRows(items, selectedId) 
 };
 
 window.DepoSaas.renderStockSide = function renderStockSide(item) {
+  const productQuery = item && item.productId ? '?productId=' + encodeURIComponent(item.productId) : '';
   return `
     <section class="detail-section detail-section--tight detail-section--first">
       <h3>${item.productName}</h3>
         <div class="detail-grid detail-grid--single">
           <article class="detail-metric"><span>Mevcut adet</span><strong>${item.quantity}</strong></article>
-          <article class="detail-metric"><span>Son gorulen yer</span><strong>${item.lastSeenLocation}</strong></article>
+          <article class="detail-metric"><span>Alan ozeti</span><strong>${item.lastSeenLocation}</strong></article>
           <article class="detail-metric"><span>RFID'li / RFID'siz</span><strong>${item.rfidDistribution}</strong></article>
           <article class="detail-metric"><span>Son giris</span><strong>${item.lastInboundAt}</strong></article>
           <article class="detail-metric"><span>Son cikis</span><strong>${item.lastOutboundAt}</strong></article>
         </div>
     </section>
     <section class="detail-section detail-section--tight"><h3>Uyarilar</h3><ul class="compact-list">${renderStockWarningsMarkup(item.warnings)}</ul></section>
-    <section class="detail-section detail-section--tight"><h3>Hizli aksiyon</h3><div class="action-stack"><a class="row-action" href="./entry-exit.html">Giris kaydi ac</a><a class="row-action row-action--muted" href="./unique-stock.html">Tekil stoklari ac</a><a class="row-action row-action--muted" href="./stock-trace.html">Stok detayini ac</a></div></section>
+    <section class="detail-section detail-section--tight"><h3>Hizli aksiyon</h3><div class="action-stack"><a class="row-action" href="./entry-exit.html">Giris kaydi ac</a><a class="row-action row-action--muted" href="./unique-stock.html${productQuery}">Tekil stoklari ac</a><a class="row-action row-action--muted" href="./stock-trace.html${productQuery}">Stok detayini ac</a></div></section>
   `;
 };

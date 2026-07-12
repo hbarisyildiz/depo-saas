@@ -17,7 +17,48 @@ function renderUniqueStockRowsMarkup(items, selectedId) {
     .join('');
 }
 
+function renderProductSearchOptions(items) {
+  const seen = {};
+
+  return items
+    .map(function (item) {
+      const label = item.productName;
+      if (!label || seen[label]) return '';
+      seen[label] = true;
+      return `<option value="${label}"></option>`;
+    })
+    .join('');
+}
+
+function renderTrackingSearchOptions(items) {
+  const seen = {};
+
+  return items
+    .map(function (item) {
+      const label = item.trackingType;
+      if (!label || seen[label]) return '';
+      seen[label] = true;
+      return `<option value="${label}"></option>`;
+    })
+    .join('');
+}
+
+function renderAreaSearchOptions(items) {
+  const seen = {};
+
+  return items
+    .map(function (item) {
+      const label = item.area;
+      if (!label || seen[label]) return '';
+      seen[label] = true;
+      return `<option value="${label}"></option>`;
+    })
+    .join('');
+}
+
 window.DepoSaas.renderUniqueStockLayout = function renderUniqueStockLayout(model) {
+  const stockSummaryHref = model.productId ? './stocks.html?productId=' + encodeURIComponent(model.productId) : './stocks.html';
+  const sourceItems = model.allRows || model.rows;
   return `
     <section class="panel panel-main-detail panel-units-main" aria-labelledby="units-title">
       <div class="panel-head panel-head--tight">
@@ -27,28 +68,39 @@ window.DepoSaas.renderUniqueStockLayout = function renderUniqueStockLayout(model
         </div>
         <div class="panel-head-actions">
           <div class="panel-meta">${model.summaryLabel}</div>
-          <a class="mini-action mini-action--strong" href="./stocks.html">Stok ozetine don</a>
+          <a class="mini-action mini-action--strong" href="${stockSummaryHref}">Stok ozetine don</a>
         </div>
       </div>
 
       <div class="products-toolbar units-toolbar">
-        <select>
-          <option ${model.filters.product === 'Tum urunler' ? 'selected' : ''}>Tum urunler</option>
-          <option>Serum seti</option>
-          <option>Ates dusurucu surup</option>
-          <option>Kedi vitamin damlasi</option>
-        </select>
-        <select>
-          <option ${model.filters.rfidMode === 'Tumu' ? 'selected' : ''}>RFID ve manuel</option>
-          <option>Sadece RFID</option>
-          <option>Sadece RFID'siz</option>
-        </select>
-        <select>
-          <option ${model.filters.area === 'Tum alanlar' ? 'selected' : ''}>Tum alanlar</option>
-          <option>Ilac dolabi</option>
-          <option>Ana raf</option>
-          <option>Arka oda</option>
-        </select>
+        <input
+          type="text"
+          id="unique-stock-product-search"
+          list="unique-stock-product-options"
+          value="${model.filters.product === 'Tum urunler' ? '' : model.filters.product}"
+          placeholder="Urun ara veya yaz"
+        />
+        <datalist id="unique-stock-product-options">${renderProductSearchOptions(sourceItems)}</datalist>
+        <input
+          type="text"
+          id="unique-stock-rfid-filter"
+          list="unique-stock-rfid-options"
+          value="${model.filters.rfidMode === 'Tumu' ? '' : model.filters.rfidMode}"
+          placeholder="Izleme tipi ara"
+        />
+        <datalist id="unique-stock-rfid-options">
+          <option value="RFID"></option>
+          <option value="RFID yok"></option>
+          ${renderTrackingSearchOptions(sourceItems)}
+        </datalist>
+        <input
+          type="text"
+          id="unique-stock-area-filter"
+          list="unique-stock-area-options"
+          value="${model.filters.area === 'Tum alanlar' ? '' : model.filters.area}"
+          placeholder="Alan ara"
+        />
+        <datalist id="unique-stock-area-options">${renderAreaSearchOptions(sourceItems)}</datalist>
       </div>
 
       <div class="table-wrap table-wrap--compact">
@@ -86,6 +138,7 @@ window.DepoSaas.renderUniqueStockRows = function renderUniqueStockRows(items, se
 };
 
 window.DepoSaas.renderUniqueStockSide = function renderUniqueStockSide(item) {
+  const productQuery = item && item.productId ? '?productId=' + encodeURIComponent(item.productId) : '';
   return `
     <section class="detail-section detail-section--tight detail-section--first">
       <h3>${item.productName}</h3>
@@ -107,7 +160,7 @@ window.DepoSaas.renderUniqueStockSide = function renderUniqueStockSide(item) {
     <section class="detail-section detail-section--tight">
       <h3>Hizli aksiyon</h3>
       <div class="action-stack">
-        <a class="row-action" href="./stock-trace.html">Stok detayini ac</a>
+        <a class="row-action" href="./stock-trace.html${productQuery}">Stok detayini ac</a>
         <a class="row-action row-action--muted" href="./entry-exit.html">Giris / cikis ac</a>
       </div>
     </section>
