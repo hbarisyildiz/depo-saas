@@ -229,7 +229,10 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 8. Faz 1 / Dilim 7 tamamlandi — stock-trace.html detay endpoint'ine bagli (bos-state
    duzeltmeleriyle); entry-exit.html gercek POST /movements'a bagli: urun listesi
    API'den, giris/cikis kaydi canli stok defterine yazar, oturum yoksa uyarir.
-9. Siradaki: Vite + TS gecisi ve GET /customer/dashboard-summary
+9. Faz 1 / Dilim 8 tamamlandi — GET /customer/dashboard-summary (DASHBOARD-SUMMARY-CONTRACT.md)
+   + customer-home.html canli veriye bagli (toplam urun/stok, bugunku islemler,
+   sifir stok uyarisi, son hareket).
+10. Siradaki: Vite + TS gecisi ve hizli sayim (count session) kontrati
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca

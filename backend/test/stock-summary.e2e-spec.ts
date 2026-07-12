@@ -100,8 +100,8 @@ describe('Stock summary (e2e)', () => {
     await adminDataSource.query(
       `
         INSERT INTO movements (tenant_id, product_id, type, quantity, quantity_change, location_label, occurred_at, created_by_user_id)
-        VALUES ($1, $2, 'in', 10, 10, 'Ana raf', now() - interval '2 hour', $3),
-               ($1, $2, 'out', 3, -3, NULL, now() - interval '1 hour', $3)
+        VALUES ($1, $2, 'in', 10, 10, 'Ana raf', now() - interval '20 minutes', $3),
+               ($1, $2, 'out', 3, -3, NULL, now() - interval '10 minutes', $3)
       `,
       [tenantId, productA, userId],
     );
@@ -127,6 +127,40 @@ describe('Stock summary (e2e)', () => {
     }
     await adminDataSource.destroy();
     await app.close();
+  });
+
+  it('dashboard-summary kontrata uygun doner', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/customer/dashboard-summary')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200);
+    const body = response.body as {
+      totalProducts: number;
+      totalStock: number;
+      rfidSummary: { taggedQuantity: number; manualQuantity: number };
+      attention: { zeroStockCount: number };
+      today: { inCount: number; outCount: number };
+      lastMovement: { type: string; productName: string } | null;
+    };
+
+    expect(body.totalProducts).toBe(2);
+    expect(body.totalStock).toBe(7);
+    expect(body.rfidSummary).toEqual({ taggedQuantity: 0, manualQuantity: 7 });
+    expect(body.attention.zeroStockCount).toBe(1);
+    expect(body.today.inCount).toBe(1);
+    expect(body.today.outCount).toBe(1);
+    expect(body.lastMovement).not.toBeNull();
+    expect(body.lastMovement!.type).toBe('out');
+    expect(body.lastMovement!.productName).toBe('Ozet Urun A');
+
+    // Izolasyon: diger tenant bos ozet gorur
+    const other = await request(app.getHttpServer())
+      .get('/customer/dashboard-summary')
+      .set('Authorization', `Bearer ${otherToken}`)
+      .expect(200);
+    const otherBody = other.body as { totalProducts: number; lastMovement: unknown };
+    expect(otherBody.totalProducts).toBe(0);
+    expect(otherBody.lastMovement).toBeNull();
   });
 
   it('detay endpoint kontrata uygun doner (Bolum 11)', async () => {
