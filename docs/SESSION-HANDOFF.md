@@ -239,7 +239,10 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 11. Faz 1 / Dilim 10 tamamlandi — quick-count.html count-sessions API'sine bagli:
     oturum baslat, sayim gir (eslesti/eksik/beklenmeyen anlik), tamamla/iptal;
     tamamlama stok duzeltmelerini uygular. Sayfa kodu canli API'ye karsi dogrulandi.
-12. Siradaki: products.html baglamasi (tek kalan statik ana ekran) ve Vite + TS gecisi
+12. Faz 1 / Dilim 11 tamamlandi — products.html PRODUCTS API'sine bagli: liste +
+    arama/durum filtresi canli, yan panel gercek olustur/duzenle/arsivle formu
+    (owner; member 403 mesaji gorur). Tum musteri ana ekranlari artik canli.
+13. Siradaki: Vite + TS gecisi (Faz 1'in son is kolu)
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca

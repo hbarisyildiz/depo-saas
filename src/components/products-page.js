@@ -1,14 +1,21 @@
 window.DepoSaas = window.DepoSaas || {};
 
+const escapeProductsHtml =
+  window.DepoSaas.escapeHtml ||
+  function escapeProductsHtmlFallback(value) {
+    return value === null || value === undefined ? '' : String(value);
+  };
+
 function renderProductsRowsMarkup(items, selectedId) {
+  const esc = escapeProductsHtml;
   return items
     .map(
       (item) => `
-        <tr data-product-id="${item.id}" class="${item.id === selectedId ? 'is-selected' : ''}">
-          <td><strong>${item.name}</strong></td>
-          <td>${item.code}</td>
-          <td>${item.category}</td>
-          <td><span class="status-pill ${item.statusTone}">${item.status}</span></td>
+        <tr data-product-id="${esc(item.id)}" class="${item.id === selectedId ? 'is-selected' : ''}">
+          <td><strong>${esc(item.name)}</strong></td>
+          <td>${esc(item.code)}</td>
+          <td>${esc(item.category)}</td>
+          <td><span class="status-pill ${esc(item.statusTone)}">${esc(item.status)}</span></td>
         </tr>
       `,
     )
@@ -21,26 +28,20 @@ window.DepoSaas.renderProductsLayout = function renderProductsLayout() {
       <div class="panel-head panel-head--tight">
         <div>
           <h2 id="products-title">Urun listesi</h2>
-          <p>Urun adi, kod, barkod, kategori, birim ve aktif/pasif durumu</p>
+          <p>Urun adi, kod, barkod, kategori, birim ve aktif/arsiv durumu</p>
         </div>
         <div class="panel-head-actions">
-          <div class="panel-meta">684 urun</div>
-          <button type="button" class="mini-action mini-action--strong" data-demo-action="Yeni urun karti girisi acildi.">Yeni kart</button>
+          <div class="panel-meta" id="products-total-meta">-</div>
+          <button type="button" class="mini-action mini-action--strong" id="products-new">Yeni kart</button>
         </div>
       </div>
 
       <div class="products-toolbar">
-        <input type="text" value="" placeholder="Urun adi, kod veya barkod ara" />
-        <select>
-          <option>Tum durumlar</option>
-          <option>Sadece aktif</option>
-          <option>Sadece pasif</option>
-        </select>
-        <select>
-          <option>Tum kategoriler</option>
-          <option>Ilac</option>
-          <option>Bakim</option>
-          <option>Sarf</option>
+        <input type="text" value="" placeholder="Urun adi, kod veya barkod ara" id="products-search-input" />
+        <select id="products-status-filter" aria-label="Durum filtresi">
+          <option value="active">Sadece aktif</option>
+          <option value="archived">Sadece arsiv</option>
+          <option value="all">Tum durumlar</option>
         </select>
       </div>
 
@@ -76,96 +77,87 @@ window.DepoSaas.renderProductsRows = function renderProductsRows(items, selected
   return renderProductsRowsMarkup(items, selectedId);
 };
 
-window.DepoSaas.renderProductSide = function renderProductSide(product) {
-  const productQuery = product && product.id ? '?productId=' + encodeURIComponent(product.id) : '';
+window.DepoSaas.renderProductSide = function renderProductSide(product, options) {
+  const esc = escapeProductsHtml;
+  const isCreate = Boolean(options && options.mode === 'create');
+  const source = isCreate
+    ? { name: '', code: '', barcode: '', rfidPolicyValue: 'optional', category: '', unit: 'adet' }
+    : product;
+  const productQuery = !isCreate && product && product.id ? '?productId=' + encodeURIComponent(product.id) : '';
+
+  const header = isCreate
+    ? '<h3>Yeni urun karti</h3>'
+    : `
+      <h3>${esc(product.name)}</h3>
+      <div class="detail-grid detail-grid--single">
+        <article class="detail-metric"><span>Urun kodu</span><strong>${esc(product.code)}</strong></article>
+        <article class="detail-metric"><span>Barkod</span><strong>${esc(product.barcode || '-')}</strong></article>
+        <article class="detail-metric"><span>RFID politikasi</span><strong>${esc(product.rfidPolicy)}</strong></article>
+        <article class="detail-metric"><span>Kategori</span><strong>${esc(product.category || '-')}</strong></article>
+        <article class="detail-metric"><span>Birim</span><strong>${esc(product.unit)}</strong></article>
+      </div>
+    `;
+
+  function selected(value, expected) {
+    return value === expected ? 'selected' : '';
+  }
+
   return `
     <section class="detail-section detail-section--tight detail-section--first">
-      <h3>${product.name}</h3>
-      <div class="detail-grid detail-grid--single">
-        <article class="detail-metric">
-          <span>Urun kodu</span>
-          <strong>${product.code}</strong>
-        </article>
-        <article class="detail-metric">
-          <span>Barkod</span>
-          <strong>${product.barcode}</strong>
-        </article>
-        <article class="detail-metric">
-          <span>RFID politikasi</span>
-          <strong>${product.rfidPolicy}</strong>
-        </article>
-        <article class="detail-metric">
-          <span>Kategori</span>
-          <strong>${product.category}</strong>
-        </article>
-        <article class="detail-metric">
-          <span>Birim</span>
-          <strong>${product.unit}</strong>
-        </article>
-      </div>
+      ${header}
     </section>
 
     <section class="detail-section detail-section--tight">
-      <h3>Hizli kart girisi</h3>
+      <h3>${isCreate ? 'Kart bilgileri' : 'Karti duzenle'}</h3>
       <div class="field-grid field-grid--dense">
         <label>
           Urun adi
-          <input value="" placeholder="Yeni urun adi" />
+          <input id="product-form-name" value="${esc(source.name)}" placeholder="Urun adi" maxlength="200" />
         </label>
         <label>
           Urun kodu
-          <input value="" placeholder="URN-001" />
+          <input id="product-form-code" value="${esc(source.code)}" placeholder="URN-001" maxlength="64" />
         </label>
       </div>
       <div class="field-grid field-grid--dense">
         <label>
           Barkod
-          <input value="" placeholder="869..." />
+          <input id="product-form-barcode" value="${esc(source.barcode || '')}" placeholder="869..." maxlength="64" />
         </label>
         <label>
           RFID politikasi
-          <select>
-            <option>Zorunlu</option>
-            <option>Yok</option>
-            <option>Opsiyonel</option>
+          <select id="product-form-rfid">
+            <option value="optional" ${selected(source.rfidPolicyValue, 'optional')}>Opsiyonel</option>
+            <option value="none" ${selected(source.rfidPolicyValue, 'none')}>Yok</option>
+            <option value="required" ${selected(source.rfidPolicyValue, 'required')}>Zorunlu</option>
           </select>
         </label>
       </div>
       <div class="field-grid field-grid--dense">
         <label>
           Kategori
-          <input value="" placeholder="Kategori" />
+          <input id="product-form-category" value="${esc(source.category || '')}" placeholder="Kategori" maxlength="100" />
         </label>
-      </div>
-      <div class="field-grid field-grid--dense">
         <label>
           Birim
-          <select>
-            <option>adet</option>
-            <option>kutu</option>
-            <option>paket</option>
-            <option>gram</option>
-          </select>
+          <input id="product-form-unit" value="${esc(source.unit)}" placeholder="adet" maxlength="30" />
         </label>
       </div>
-      <div class="field-grid field-grid--dense field-grid--single">
-        <label>
-          Durum
-          <select>
-            <option>Aktif</option>
-            <option>Pasif</option>
-          </select>
-        </label>
-      </div>
+      <div class="panel-meta" id="products-status-msg" role="status" style="min-height: 20px; margin-top: 8px;"></div>
     </section>
 
     <section class="detail-section detail-section--tight">
       <h3>Hizli aksiyon</h3>
       <div class="action-stack">
-        <a class="row-action" href="./stocks.html${productQuery}">Stok ozetini ac</a>
-        <a class="row-action row-action--muted" href="./unique-stock.html${productQuery}">Tekil stoklari ac</a>
-        <button type="button" class="row-action" data-demo-action="Urun karti kaydedildi.">Karti kaydet</button>
-        <button type="button" class="row-action row-action--muted" data-demo-action="Urun pasif duruma alindi.">Pasife al</button>
+        <button type="button" class="row-action" id="product-save">${isCreate ? 'Karti olustur' : 'Degisiklikleri kaydet'}</button>
+        ${
+          isCreate
+            ? ''
+            : `
+        <a class="row-action row-action--muted" href="./stock-trace.html${productQuery}">Stok detayini ac</a>
+        <button type="button" class="row-action row-action--muted" id="product-archive">${product.statusValue === 'archived' ? 'Aktife al' : 'Arsive al'}</button>
+        `
+        }
       </div>
     </section>
   `;
