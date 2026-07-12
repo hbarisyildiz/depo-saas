@@ -236,7 +236,10 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
     sayim gir (upsert), complete farklari movements defteri uzerinden uygular
     (ayri duzeltme tablosu yok), cancel hicbir sey uygulamaz; 21 e2e test yesil.
     quick-count.html henuz bagli DEGIL — siradaki frontend isi.
-11. Siradaki: quick-count.html baglamasi ve Vite + TS gecisi
+11. Faz 1 / Dilim 10 tamamlandi — quick-count.html count-sessions API'sine bagli:
+    oturum baslat, sayim gir (eslesti/eksik/beklenmeyen anlik), tamamla/iptal;
+    tamamlama stok duzeltmelerini uygular. Sayfa kodu canli API'ye karsi dogrulandi.
+12. Siradaki: products.html baglamasi (tek kalan statik ana ekran) ve Vite + TS gecisi
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca

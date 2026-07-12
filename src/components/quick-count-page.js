@@ -23,6 +23,9 @@ function renderQuickCountList(items) {
   return items.map((item) => `<li>${item}</li>`).join('');
 }
 
+window.DepoSaas.renderQuickCountMetrics = renderQuickCountMetrics;
+window.DepoSaas.renderQuickCountRows = renderQuickCountRows;
+
 window.DepoSaas.renderQuickCountPage = function renderQuickCountPage(model) {
   return `
     <section class="panel panel-main-detail panel-count-main" aria-labelledby="count-title">
@@ -32,48 +35,51 @@ window.DepoSaas.renderQuickCountPage = function renderQuickCountPage(model) {
           <p>Detayli denetim degil, sahadaki mevcut stok resmini hizlica dogrulama akisi</p>
         </div>
         <div class="panel-head-actions">
-          <div class="panel-meta">${model.sessionLabel}</div>
-          <a class="mini-action mini-action--strong" href="./customer-home.html">Sayimi kapat</a>
+          <div class="panel-meta" id="count-session-label">${model.sessionLabel}</div>
+          <button type="button" class="mini-action mini-action--strong" id="count-complete">Sayimi tamamla</button>
+          <button type="button" class="mini-action" id="count-cancel">Iptal et</button>
           <button type="button" class="mini-action" data-open-detail>Detayi goster</button>
         </div>
       </div>
 
       <div class="detail-page-body count-body">
-        <section class="detail-strip detail-strip--count">${renderQuickCountMetrics(model.metrics)}</section>
+        <section class="detail-strip detail-strip--count" id="count-metrics">${renderQuickCountMetrics(model.metrics)}</section>
 
         <section class="detail-columns detail-columns--count">
           <article class="detail-block">
             <div class="block-head">
               <h3>Sayim ayari</h3>
             </div>
-            <div class="field-grid field-grid--dense field-grid--triple">
+            <div class="field-grid field-grid--dense">
               <label>
                 Alan
-                <select>
-                  <option ${model.settings.area === 'Ilac dolabi' ? 'selected' : ''}>Ilac dolabi</option>
-                  <option ${model.settings.area === 'Ana raf' ? 'selected' : ''}>Ana raf</option>
-                  <option ${model.settings.area === 'Arka oda' ? 'selected' : ''}>Arka oda</option>
+                <select id="count-area">
+                  <option value="">Alan secilmedi</option>
+                  <option>Ilac dolabi</option>
+                  <option>Ana raf</option>
+                  <option>Arka oda</option>
                 </select>
               </label>
               <label>
-                Mod
-                <select>
-                  <option ${model.settings.mode === 'Hizli kontrol' ? 'selected' : ''}>Hizli kontrol</option>
-                  <option ${model.settings.mode === 'Raf kontrolu' ? 'selected' : ''}>Raf kontrolu</option>
-                </select>
+                Oturum
+                <button type="button" class="row-action" id="count-start" style="margin-top: 2px;">Sayimi baslat</button>
+              </label>
+            </div>
+            <div class="field-grid field-grid--dense field-grid--triple" style="margin-top: 10px;">
+              <label>
+                Urun
+                <select id="count-product-select"><option value="">Once sayimi baslat</option></select>
               </label>
               <label>
-                Kaynak
-                <select>
-                  <option ${model.settings.source === 'Terminal' ? 'selected' : ''}>Terminal</option>
-                  <option ${model.settings.source === 'Web + barkod' ? 'selected' : ''}>Web + barkod</option>
-                </select>
+                Sayilan adet
+                <input id="count-quantity" type="number" min="0" step="1" value="0" />
+              </label>
+              <label>
+                Kayit
+                <button type="button" class="row-action" id="count-entry-submit" style="margin-top: 2px;">Sayimi kaydet</button>
               </label>
             </div>
-            <div class="action-stack action-stack--inline">
-              <button type="button" class="row-action" data-demo-action="Sayim oturumu baslatildi.">Sayimi baslat</button>
-              <button type="button" class="row-action row-action--muted" data-demo-action="Alan secimi sifirlandi.">Yeni alan sec</button>
-            </div>
+            <div class="panel-meta" id="count-status" role="status" style="min-height: 20px; margin-top: 8px;"></div>
           </article>
 
           <article class="detail-block">
@@ -90,7 +96,7 @@ window.DepoSaas.renderQuickCountPage = function renderQuickCountPage(model) {
                     <th>Not</th>
                   </tr>
                 </thead>
-                <tbody>${renderQuickCountRows(model.rows)}</tbody>
+                <tbody id="count-rows-body">${renderQuickCountRows(model.rows)}</tbody>
               </table>
             </div>
           </article>
