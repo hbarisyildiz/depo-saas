@@ -30,10 +30,20 @@ function render(): string {
   `;
 }
 
+// Yalnizca dev sunucusunda calisir; uretim build'inde bu blok dead-code olarak elenir.
+// Canliya cikista ayrica silinecek (seed hesabi: docs/SESSION-HANDOFF.md).
+function prefillDevCredentials(): void {
+  if (!import.meta.env.DEV) return;
+  (document.getElementById('login-tenant') as HTMLInputElement).value = 'nova';
+  (document.getElementById('login-email') as HTMLInputElement).value = 'sahip@nova.local';
+  (document.getElementById('login-password') as HTMLInputElement).value = 'nova-demo-2026';
+}
+
 function init(): void {
   const mount = document.getElementById('login-page');
   if (!mount) return;
   mount.innerHTML = render();
+  prefillDevCredentials();
 
   const form = document.getElementById('login-form') as HTMLFormElement;
   const errorBox = document.getElementById('login-error') as HTMLDivElement;
