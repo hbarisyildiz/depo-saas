@@ -208,11 +208,17 @@ Ozellikle son turda degisen alanlar:
 Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 
 1. Faz 0 (hijyen) tamamlandi — 2026-07-12
-2. Faz 1: `backend/` iskeleti (NestJS + Postgres + migration + tenants/users + RLS FORCE)
-3. Faz 1 devami: products CRUD -> movements/inventory -> `GET /inventory/stock-summary`
-4. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
-5. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
-6. Faz 3: RFID dilimi — cihazlar teslim alininca
+2. Faz 1 / Dilim 1 tamamlandi — backend iskeleti: NestJS + Postgres, tenants/users,
+   FORCE RLS + depo_app rolu, JWT auth (owner/member), TenantDbService, /health
+3. Faz 1 / Dilim 2 tamamlandi — products CRUD ([PRODUCTS-CONTRACT.md](./PRODUCTS-CONTRACT.md)),
+   e2e testli (rol + tenant izolasyonu dahil), seed'de 4 demo urun
+4. Siradaki: movements/inventory dilimi -> `GET /inventory/stock-summary`
+5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
+6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
+7. Faz 3: RFID dilimi — cihazlar teslim alininca
+
+Dev calistirma: [backend/README.md](../backend/README.md); demo giris
+tenant=nova, sahip@nova.local / nova-demo-2026 (owner), calisan@nova.local (member).
 
 Not: Eski plandaki "endpoint'i `depo` backend'ine yaz" adimi ROADMAP karari K1/K2 ile
 degisti; endpoint yeni `depo-saas` backend'ine yazilacak.
