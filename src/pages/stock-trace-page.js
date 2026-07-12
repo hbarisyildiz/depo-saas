@@ -41,9 +41,84 @@ function renderStockTraceEmptyState() {
   `;
 }
 
-function initStockTracePage() {
+function formatTraceDate(value) {
+  if (!value) return '-';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return new Intl.DateTimeFormat('tr-TR', {
+    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+  }).format(date);
+}
+
+function mapDetailToTraceModel(detail) {
+  const trace = detail.traceSummary || {};
+  const rfid = detail.rfidSummary || {};
+  return {
+    productId: detail.productId,
+    productName: detail.productName,
+    productCode: detail.productCode,
+    subtitle: 'Stok karti, alan ozeti ve son hareket ozeti',
+    summary: [
+      { label: 'Mevcut adet', value: String(detail.quantity) },
+      { label: 'Alan ozeti', value: trace.areaLabel || '-' },
+      { label: 'Son iz ozeti', value: formatTraceDate(trace.lastMovementAt) },
+      { label: 'RFID dagilimi', value: (rfid.taggedQuantity || 0) + ' / ' + (rfid.manualQuantity || 0) },
+    ],
+    criticalDates: [
+      { label: 'Son giris', value: formatTraceDate(trace.lastInboundAt) },
+      { label: 'Son cikis', value: formatTraceDate(trace.lastOutboundAt) },
+      { label: 'Ilk kayit', value: formatTraceDate(detail.firstMovementAt) },
+      { label: 'Bulunamama suresi', value: '-' },
+    ],
+    notes: [
+      'Bu ekran tek bir birimi degil, secili urunun stok ozetini gosterir.',
+      'Alan ozeti son hareket baglamidir; tum stokun tek yerde oldugu anlamina gelmez.',
+    ],
+    timeline: (detail.recentMovements || []).map(function (m) {
+      const direction = m.type === 'in' ? 'Giris' : 'Cikis';
+      const location = m.locationLabel ? ' (' + m.locationLabel + ')' : '';
+      return {
+        time: formatTraceDate(m.occurredAt),
+        note: direction + ': ' + m.quantity + ' adet' + location + (m.note ? ' - ' + m.note : ''),
+      };
+    }),
+    side: {
+      bullets: ['Urun seviyesi ozet', 'Son hareketler', 'Tekil stok gecisi'],
+      note: 'Bu ekran urun bazli stok ozetidir. Tek tek RFID/EPC takibi Tekil stok ekraninda calisir.',
+    },
+  };
+}
+
+async function fetchTraceDetail(productId) {
+  const config = window.DepoSaas.apiConfig;
+  const auth = window.DepoSaas.auth;
+  const token = auth && auth.getToken ? auth.getToken() : null;
+  if (!config || !token) return null;
+
+  const response = await fetch(config.baseUrl + '/inventory/stock-summary/' + encodeURIComponent(productId), {
+    headers: { Accept: 'application/json', Authorization: 'Bearer ' + token },
+  });
+  if (!response.ok) return null;
+  return mapDetailToTraceModel(await response.json());
+}
+
+async function initStockTracePage() {
   const mount = document.getElementById('stock-trace-page');
   if (!mount || !renderStockTracePage) return;
+
+  const requestedProductId = getRequestedProductId();
+  if (requestedProductId) {
+    try {
+      const liveModel = await fetchTraceDetail(requestedProductId);
+      if (liveModel) {
+        mount.innerHTML = renderStockTracePage(liveModel);
+        return;
+      }
+    } catch {
+      // endpoint yoksa statik modele dusulur (gecis stratejisi)
+    }
+  }
+
   const model = getStockTraceModel();
   mount.innerHTML = model ? renderStockTracePage(model) : renderStockTraceEmptyState();
 }
