@@ -24,7 +24,18 @@ const uniqueStockFallbackModel = {
   ],
 };
 
-const sourceUniqueStockModel = window.DepoSaas.uniqueStockModel || uniqueStockFallbackModel;
+// Oturum varken demo EPC verisi gosterilmez: canli ekranlarin (Stoklar vb.) yaninda
+// sahte tekil kayitlar yaniltici olur. RFID dilimi (Faz 3) gelene kadar durust bos-state.
+const uniqueStockLiveMode = Boolean(
+  window.DepoSaas.auth &&
+    window.DepoSaas.auth.getToken &&
+    window.DepoSaas.auth.getToken(),
+);
+
+const staticUniqueStockModel = window.DepoSaas.uniqueStockModel || uniqueStockFallbackModel;
+const sourceUniqueStockModel = uniqueStockLiveMode
+  ? { ...staticUniqueStockModel, rows: [] }
+  : staticUniqueStockModel;
 const renderUniqueStockLayout = window.DepoSaas.renderUniqueStockLayout;
 const renderUniqueStockRows = window.DepoSaas.renderUniqueStockRows;
 const renderUniqueStockSide = window.DepoSaas.renderUniqueStockSide;
@@ -123,10 +134,14 @@ function updateUniqueStockRows() {
   if (!body) return;
 
   if (!filteredRows.length) {
-    const message =
-      uniqueStockModel.productId && !uniqueStockModel.rows.length
-        ? 'Bu urun icin tekil stok kaydi bulunmuyor.'
-        : 'Filtrelerle eslesen tekil stok bulunmadi.';
+    let message = 'Filtrelerle eslesen tekil stok bulunmadi.';
+    if (uniqueStockLiveMode) {
+      message =
+        'Tekil (EPC) kayitlar RFID katmaniyla birlikte gelecek. ' +
+        'RFID cihazlari devreye alininca fiziksel birimler burada listelenecek.';
+    } else if (uniqueStockModel.productId && !uniqueStockModel.rows.length) {
+      message = 'Bu urun icin tekil stok kaydi bulunmuyor.';
+    }
     body.innerHTML = '<tr><td colspan="6">' + message + '</td></tr>';
     return;
   }
@@ -140,8 +155,13 @@ function updateUniqueStockSide() {
   const selectedUnit = getSelectedUnit();
 
   if (!selectedUnit) {
+    const message = uniqueStockLiveMode
+      ? 'Tekil birim takibi RFID katmaniyla aktiflesecek.'
+      : 'Filtrelerle eslesen tekil stok bulunmuyor.';
     side.innerHTML =
-      '<section class="detail-section detail-section--tight detail-section--first"><h3>Secili birim</h3><p>Filtrelerle eslesen tekil stok bulunmuyor.</p></section>';
+      '<section class="detail-section detail-section--tight detail-section--first"><h3>Secili birim</h3><p>' +
+      message +
+      '</p></section>';
     return;
   }
 

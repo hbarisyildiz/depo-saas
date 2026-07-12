@@ -19,7 +19,18 @@ const finderFallbackModel = {
   ],
 };
 
-const finderModel = window.DepoSaas.finderModel || finderFallbackModel;
+// Oturum varken demo "son gorulme" verisi gosterilmez; bu ekran RFID izlerine dayanir
+// ve o katman Faz 3'te geliyor. Canli ekranlarin yaninda sahte iz yaniltici olur.
+const finderLiveMode = Boolean(
+  window.DepoSaas.auth &&
+    window.DepoSaas.auth.getToken &&
+    window.DepoSaas.auth.getToken(),
+);
+
+const staticFinderModel = window.DepoSaas.finderModel || finderFallbackModel;
+const finderModel = finderLiveMode
+  ? { ...staticFinderModel, records: [] }
+  : staticFinderModel;
 const renderFinderLayout = window.DepoSaas.renderFinderLayout;
 const renderFinderRows = window.DepoSaas.renderFinderRows;
 const renderFinderSide = window.DepoSaas.renderFinderSide;
@@ -33,13 +44,25 @@ function getSelectedRecord() {
 function updateFinderRows() {
   const body = document.getElementById('finder-body-rows');
   if (!body) return;
+  if (!finderModel.records.length) {
+    body.innerHTML =
+      '<tr><td colspan="5">Son gorulme izleri RFID katmaniyla birlikte gelecek. ' +
+      'Cihazlar devreye alininca urunlerin son iz kayitlari burada listelenecek.</td></tr>';
+    return;
+  }
   body.innerHTML = renderFinderRows(finderModel.records, selectedId);
 }
 
 function updateFinderSide() {
   const side = document.getElementById('finder-side-card');
   if (!side) return;
-  side.innerHTML = renderFinderSide(getSelectedRecord());
+  const record = getSelectedRecord();
+  if (!record) {
+    side.innerHTML =
+      '<section class="detail-section detail-section--tight detail-section--first"><h3>Secili kayit</h3><p>Son gorulme takibi RFID katmaniyla aktiflesecek.</p></section>';
+    return;
+  }
+  side.innerHTML = renderFinderSide(record);
 }
 
 function bindFinderEvents() {
