@@ -3,6 +3,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
+import { MovementsModule } from './movements/movements.module';
+import { InventoryItem } from './movements/inventory.entity';
+import { Movement } from './movements/movement.entity';
 import { ProductsModule } from './products/products.module';
 import { Product } from './products/product.entity';
 import { Tenant } from './tenants/tenant.entity';
@@ -26,13 +29,14 @@ function validateEnv(config: Record<string, unknown>) {
         type: 'postgres' as const,
         // Runtime baglantisi depo_app roluyle kurulur (tablo sahibi degil -> RLS gecerli).
         url: configService.getOrThrow<string>('DATABASE_URL'),
-        entities: [Tenant, User, Product],
+        entities: [Tenant, User, Product, Movement, InventoryItem],
         synchronize: false,
         logging: ['error'] as const,
       }),
     }),
     AuthModule,
     ProductsModule,
+    MovementsModule,
   ],
   controllers: [AppController],
 })

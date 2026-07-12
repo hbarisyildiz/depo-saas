@@ -212,7 +212,10 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
    FORCE RLS + depo_app rolu, JWT auth (owner/member), TenantDbService, /health
 3. Faz 1 / Dilim 2 tamamlandi — products CRUD ([PRODUCTS-CONTRACT.md](./PRODUCTS-CONTRACT.md)),
    e2e testli (rol + tenant izolasyonu dahil), seed'de 4 demo urun
-4. Siradaki: movements/inventory dilimi -> `GET /inventory/stock-summary`
+4. Faz 1 / Dilim 3 tamamlandi — movements + inventory ([MOVEMENTS-CONTRACT.md](./MOVEMENTS-CONTRACT.md)):
+   append-only hareket kaydi (DB seviyesinde UPDATE/DELETE grant'siz), atomik stok
+   guncelleme, negatif stok yasagi, member yazabilir; 6 e2e test
+5. Siradaki: `GET /inventory/stock-summary` dilimi (kontrat hazir: STOCK-SUMMARY-CONTRACT.md)
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca
