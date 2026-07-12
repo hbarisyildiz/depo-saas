@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: depo-saas-postgres
+    environment:
+      POSTGRES_USER: depo_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-depo_admin_dev}
+      POSTGRES_DB: depo_saas
+    ports:
+      - '5433:5432'
+    volumes:
+      - depo_saas_pgdata:/var/lib/postgresql/data
+      - ./backend/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U depo_admin -d depo_saas']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  depo_saas_pgdata:
