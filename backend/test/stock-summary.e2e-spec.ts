@@ -158,7 +158,10 @@ describe('Stock summary (e2e)', () => {
       .get('/customer/dashboard-summary')
       .set('Authorization', `Bearer ${otherToken}`)
       .expect(200);
-    const otherBody = other.body as { totalProducts: number; lastMovement: unknown };
+    const otherBody = other.body as {
+      totalProducts: number;
+      lastMovement: unknown;
+    };
     expect(otherBody.totalProducts).toBe(0);
     expect(otherBody.lastMovement).toBeNull();
   });

@@ -232,7 +232,11 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 9. Faz 1 / Dilim 8 tamamlandi — GET /customer/dashboard-summary (DASHBOARD-SUMMARY-CONTRACT.md)
    + customer-home.html canli veriye bagli (toplam urun/stok, bugunku islemler,
    sifir stok uyarisi, son hareket).
-10. Siradaki: Vite + TS gecisi ve hizli sayim (count session) kontrati
+10. Faz 1 / Dilim 9 tamamlandi — count-sessions API (COUNT-CONTRACT.md): oturum ac,
+    sayim gir (upsert), complete farklari movements defteri uzerinden uygular
+    (ayri duzeltme tablosu yok), cancel hicbir sey uygulamaz; 21 e2e test yesil.
+    quick-count.html henuz bagli DEGIL — siradaki frontend isi.
+11. Siradaki: quick-count.html baglamasi ve Vite + TS gecisi
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca

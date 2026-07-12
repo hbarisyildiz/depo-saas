@@ -23,7 +23,23 @@ export class MovementsService {
       throw new BadRequestException('Gelecek tarihli hareket kaydedilemez.');
     }
 
-    return this.tenantDb.run(tenantId, async (manager) => {
+    return this.tenantDb.run(tenantId, (manager) =>
+      this.applyWithinTransaction(manager, tenantId, userId, dto, occurredAt),
+    );
+  }
+
+  /**
+   * Hareket + atomik stok guncellemesini VERILEN transaction icinde uygular.
+   * Sayim (count-sessions complete) gibi coklu-hareket akislari da bunu kullanir.
+   */
+  async applyWithinTransaction(
+    manager: import('typeorm').EntityManager,
+    tenantId: string,
+    userId: string,
+    dto: CreateMovementDto,
+    occurredAt: Date,
+  ) {
+    {
       const product = await manager
         .getRepository(Product)
         .findOne({ where: { id: dto.productId } });
@@ -93,7 +109,7 @@ export class MovementsService {
         movement,
         inventory: { productId: dto.productId, quantity: updated[0].quantity },
       };
-    });
+    }
   }
 
   async list(tenantId: string, query: ListMovementsDto) {

@@ -10,7 +10,9 @@ interface AuthedRequest {
 @Controller('customer')
 @UseGuards(JwtAuthGuard)
 export class CustomerController {
-  constructor(private readonly dashboardSummaryService: DashboardSummaryService) {}
+  constructor(
+    private readonly dashboardSummaryService: DashboardSummaryService,
+  ) {}
 
   @Get('dashboard-summary')
   dashboardSummary(@Req() request: AuthedRequest) {

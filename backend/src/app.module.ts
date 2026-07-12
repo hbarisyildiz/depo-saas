@@ -3,6 +3,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
+import { CountsModule } from './counts/counts.module';
+import { CountEntry } from './counts/count-entry.entity';
+import { CountSession } from './counts/count-session.entity';
 import { CustomerModule } from './customer/customer.module';
 import { InventoryModule } from './inventory/inventory.module';
 import { MovementsModule } from './movements/movements.module';
@@ -31,7 +34,15 @@ function validateEnv(config: Record<string, unknown>) {
         type: 'postgres' as const,
         // Runtime baglantisi depo_app roluyle kurulur (tablo sahibi degil -> RLS gecerli).
         url: configService.getOrThrow<string>('DATABASE_URL'),
-        entities: [Tenant, User, Product, Movement, InventoryItem],
+        entities: [
+          Tenant,
+          User,
+          Product,
+          Movement,
+          InventoryItem,
+          CountSession,
+          CountEntry,
+        ],
         synchronize: false,
         logging: ['error'] as const,
       }),
@@ -41,6 +52,7 @@ function validateEnv(config: Record<string, unknown>) {
     MovementsModule,
     InventoryModule,
     CustomerModule,
+    CountsModule,
   ],
   controllers: [AppController],
 })
