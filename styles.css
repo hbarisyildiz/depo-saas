@@ -783,7 +783,8 @@ tbody tr.is-selected {
   padding: 4px 6px;
 }
 
-.stocks-toolbar input {
+.stocks-toolbar input,
+.stocks-toolbar select {
   padding: 3px 7px;
   min-height: 28px;
   font-size: 0.82rem;

@@ -119,9 +119,9 @@ function syncToolbarState() {
   const rfidFilter = document.getElementById('stocks-rfid-filter');
 
   if (searchInput) searchInput.value = state.filters.search;
-  if (statusFilter) statusFilter.value = state.filters.statusInput || '';
-  if (locationFilter) locationFilter.value = state.filters.locationInput || '';
-  if (rfidFilter) rfidFilter.value = state.filters.rfidInput || '';
+  if (statusFilter) statusFilter.value = state.filters.status;
+  if (locationFilter) locationFilter.value = state.filters.location;
+  if (rfidFilter) rfidFilter.value = state.filters.rfid;
 }
 
 function ensureSelectedItem() {
@@ -154,7 +154,6 @@ function getItemRfidMode(item) {
 
 function applyStaticFilters(items, filters) {
   const searchValue = normalizeText(filters.search);
-  const locationValue = filters.location === 'all' ? '' : normalizeText(filters.location);
 
   return items.filter(function (item) {
     const searchTarget = [item.productName, item.productCode, item.barcode]
@@ -165,7 +164,7 @@ function applyStaticFilters(items, filters) {
       filters.status === 'all' ||
       (filters.status === 'attention' && item.statusTone === 'warn') ||
       (filters.status === 'active' && item.quantity !== '0');
-    const locationMatches = !locationValue || normalizeText(item.lastSeenLocation).indexOf(locationValue) >= 0;
+    const locationMatches = filters.location === 'all' || item.lastSeenLocation === filters.location;
     const rfidMatches = filters.rfid === 'all' || getItemRfidMode(item) === filters.rfid;
     const searchMatches = !searchValue || searchTarget.indexOf(searchValue) >= 0;
 
@@ -243,7 +242,7 @@ function bindEvents() {
     renderPage();
   });
 
-  function applyFilterPatch(patch) {
+  function applyFilterPatch(patch, options) {
     setState({
       filters: {
         ...state.filters,
@@ -253,7 +252,11 @@ function bindEvents() {
     });
 
     window.clearTimeout(filterDebounceTimer);
-    filterDebounceTimer = window.setTimeout(loadStockSummary, 250);
+    if (options && options.immediate) {
+      loadStockSummary();
+    } else {
+      filterDebounceTimer = window.setTimeout(loadStockSummary, 250);
+    }
   }
 
   if (searchInput) {
@@ -263,28 +266,20 @@ function bindEvents() {
   }
 
   if (statusFilter) {
-    statusFilter.addEventListener('input', function (event) {
-      const normalizedStatus =
-        stockSummaryApi && typeof stockSummaryApi.normalizeStatusFilter === 'function'
-          ? stockSummaryApi.normalizeStatusFilter(event.target.value)
-          : 'all';
-      applyFilterPatch({ status: normalizedStatus, statusInput: event.target.value });
+    statusFilter.addEventListener('change', function (event) {
+      applyFilterPatch({ status: event.target.value || 'all' }, { immediate: true });
     });
   }
 
   if (locationFilter) {
-    locationFilter.addEventListener('input', function (event) {
-      applyFilterPatch({ location: event.target.value || 'all', locationInput: event.target.value });
+    locationFilter.addEventListener('change', function (event) {
+      applyFilterPatch({ location: event.target.value || 'all' }, { immediate: true });
     });
   }
 
   if (rfidFilter) {
-    rfidFilter.addEventListener('input', function (event) {
-      const normalizedRfid =
-        stockSummaryApi && typeof stockSummaryApi.normalizeRfidFilter === 'function'
-          ? stockSummaryApi.normalizeRfidFilter(event.target.value)
-          : 'all';
-      applyFilterPatch({ rfid: normalizedRfid, rfidInput: event.target.value });
+    rfidFilter.addEventListener('change', function (event) {
+      applyFilterPatch({ rfid: event.target.value || 'all' }, { immediate: true });
     });
   }
 

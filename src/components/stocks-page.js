@@ -28,15 +28,16 @@ function renderStockWarningsMarkup(items) {
   return items.map((item) => `<li>${escapeStocksHtml(item)}</li>`).join('');
 }
 
-function renderStocksOptionList(items, key) {
+function renderStocksLocationOptions(items) {
   const seen = {};
 
   return items
     .map(function (item) {
-      const label = item && item[key] ? item[key] : '';
+      const label = item && item.lastSeenLocation ? item.lastSeenLocation : '';
       if (!label || label === '-' || seen[label]) return '';
       seen[label] = true;
-      return `<option value="${escapeStocksHtml(label)}"></option>`;
+      const escaped = escapeStocksHtml(label);
+      return `<option value="${escaped}">${escaped}</option>`;
     })
     .join('');
 }
@@ -54,40 +55,21 @@ window.DepoSaas.renderStocksLayout = function renderStocksLayout() {
       </div>
       <div class="products-toolbar stocks-toolbar">
         <input type="text" value="" placeholder="Urun / kod / barkod" id="stocks-search-input" />
-        <input
-          type="text"
-          id="stocks-status-filter"
-          list="stocks-status-options"
-          placeholder="Durum"
-        />
-        <datalist id="stocks-status-options">
-          <option value="Aktif"></option>
-          <option value="Dikkat gereken"></option>
-          <option value="Guncel"></option>
-          <option value="Review"></option>
-          <option value="Attention"></option>
-        </datalist>
-        <input
-          type="text"
-          id="stocks-location-filter"
-          list="stocks-location-options"
-          placeholder="Alan"
-        />
-        <datalist id="stocks-location-options">${renderStocksOptionList(sourceItems, 'lastSeenLocation')}</datalist>
-        <input
-          type="text"
-          id="stocks-rfid-filter"
-          list="stocks-rfid-options"
-          placeholder="RFID"
-        />
-        <datalist id="stocks-rfid-options">
-          <option value="RFID'li"></option>
-          <option value="RFID'siz"></option>
-          <option value="Karisik"></option>
-          <option value="Tagged"></option>
-          <option value="Manual"></option>
-          <option value="Mixed"></option>
-        </datalist>
+        <select id="stocks-status-filter" aria-label="Durum filtresi">
+          <option value="all">Tum durumlar</option>
+          <option value="active">Aktif</option>
+          <option value="attention">Dikkat gereken</option>
+        </select>
+        <select id="stocks-location-filter" aria-label="Alan filtresi">
+          <option value="all">Tum alanlar</option>
+          ${renderStocksLocationOptions(sourceItems)}
+        </select>
+        <select id="stocks-rfid-filter" aria-label="RFID filtresi">
+          <option value="all">Tum RFID durumlari</option>
+          <option value="tagged">RFID'li</option>
+          <option value="manual">RFID'siz</option>
+          <option value="mixed">Karisik</option>
+        </select>
       </div>
       <div class="table-wrap table-wrap--compact">
         <table>
