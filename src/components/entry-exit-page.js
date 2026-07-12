@@ -24,8 +24,8 @@ window.DepoSaas.renderEntryExitLayout = function renderEntryExitLayout(model) {
           <p>Kucuk pakette karmasik belge yerine hizli stok girisi ve cikisi</p>
         </div>
         <div class="panel-head-actions">
-          <div class="panel-meta">${model.summaryCount}</div>
-          <a class="mini-action mini-action--strong" href="./stocks.html">Islemi kaydet</a>
+          <div class="panel-meta" id="entry-summary-meta">${model.summaryCount}</div>
+          <button type="button" class="mini-action mini-action--strong" id="entry-submit">Islemi kaydet</button>
           <button type="button" class="mini-action" data-open-detail>Detayi goster</button>
         </div>
       </div>
@@ -33,9 +33,9 @@ window.DepoSaas.renderEntryExitLayout = function renderEntryExitLayout(model) {
       <div class="form-shell">
         <section class="form-section">
           <h3>Islem tipi</h3>
-          <div class="segmented-row">
-            <button type="button" class="segment ${model.operationType === 'Giris' ? 'is-active' : ''}">Giris</button>
-            <button type="button" class="segment ${model.operationType === 'Cikis' ? 'is-active' : ''}">Cikis</button>
+          <div class="segmented-row" id="entry-op-row">
+            <button type="button" class="segment is-active" data-op="in">Giris</button>
+            <button type="button" class="segment" data-op="out">Cikis</button>
           </div>
         </section>
 
@@ -43,16 +43,16 @@ window.DepoSaas.renderEntryExitLayout = function renderEntryExitLayout(model) {
           <h3>Urun secimi</h3>
           <div class="field-grid field-grid--dense field-grid--triple">
             <label>
-              Urun ara
-              <input value="${model.productName}" />
+              Urun
+              <select id="entry-product-select"><option value="">Yukleniyor...</option></select>
             </label>
             <label>
               Barkod / kod
-              <input value="${model.productCode}" />
+              <input id="entry-product-code" value="" readonly />
             </label>
             <label>
               Adet
-              <input value="${model.quantity}" />
+              <input id="entry-quantity" type="number" min="1" step="1" value="1" />
             </label>
           </div>
         </section>
@@ -62,21 +62,19 @@ window.DepoSaas.renderEntryExitLayout = function renderEntryExitLayout(model) {
           <div class="field-grid field-grid--dense">
             <label>
               Alan
-              <select>
-                <option ${model.area === 'Ilac dolabi' ? 'selected' : ''}>Ilac dolabi</option>
-                <option ${model.area === 'Ana raf' ? 'selected' : ''}>Ana raf</option>
-                <option ${model.area === 'Arka oda' ? 'selected' : ''}>Arka oda</option>
+              <select id="entry-area">
+                <option value="">Alan secilmedi</option>
+                <option>Ilac dolabi</option>
+                <option>Ana raf</option>
+                <option>Arka oda</option>
               </select>
             </label>
             <label>
-              Veri tipi
-              <select>
-                <option ${model.dataType === 'Urun bazli' ? 'selected' : ''}>Urun bazli</option>
-                <option ${model.dataType === 'RFID bazli' ? 'selected' : ''}>RFID bazli</option>
-                <option ${model.dataType === 'Barkod bazli' ? 'selected' : ''}>Barkod bazli</option>
-              </select>
+              Not
+              <input id="entry-note" placeholder="Opsiyonel not" maxlength="500" />
             </label>
           </div>
+          <div class="panel-meta" id="entry-status" role="status" style="min-height: 20px; margin-top: 8px;"></div>
         </section>
 
         <section class="form-section">

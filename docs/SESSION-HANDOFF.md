@@ -1,4 +1,4 @@
-# Session Handoff
+﻿# Session Handoff
 
 Son guncelleme: 2026-07-12
 
@@ -226,7 +226,10 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
 7. Faz 1 / Dilim 6 tamamlandi — `GET /inventory/stock-summary/:productId`
    (kontrat Bolum 11): liste satiri modeli + firstMovementAt + son 10 hareket;
    yanlis tenant/olmayan urun 404. Stok detayi ekraninin veri kaynagi hazir.
-8. Siradaki: stock-trace.html'i detay endpoint'ine baglamak ve Vite + TS gecisi
+8. Faz 1 / Dilim 7 tamamlandi — stock-trace.html detay endpoint'ine bagli (bos-state
+   duzeltmeleriyle); entry-exit.html gercek POST /movements'a bagli: urun listesi
+   API'den, giris/cikis kaydi canli stok defterine yazar, oturum yoksa uyarir.
+9. Siradaki: Vite + TS gecisi ve GET /customer/dashboard-summary
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca
