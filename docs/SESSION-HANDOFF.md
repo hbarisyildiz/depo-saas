@@ -219,8 +219,11 @@ Guncel ve baglayici siralama [ROADMAP.md](./ROADMAP.md) Bolum 3'tedir. Ozet:
    ([STOCK-SUMMARY-CONTRACT.md](./STOCK-SUMMARY-CONTRACT.md)): quantity inventory'den,
    traceSummary movements'tan (lateral join), attention basit kural (stok 0 -> review).
    RFID oncesi kisit: rfidSummary hep manual; tagged/mixed filtreleri bos doner.
-6. Siradaki: frontend baglama dilimi — login ekrani + token'li fetch + stocks.html'in
-   adapter'ini gercek endpoint'e (http://localhost:3001) baglamak; sonra Vite + TS gecisi
+6. Faz 1 / Dilim 5 tamamlandi — frontend baglama: login.html + src/data/auth.js
+   (localStorage oturumu) + api-config.js; stocks.html artik token'li fetch ile gercek
+   endpoint'ten okuyor, token yoksa/401'de demo fallback korunuyor; customer context
+   login sonrasi gercek tenant adini gosteriyor
+7. Siradaki: Vite + TS gecisi (once Stoklar) ve `GET /inventory/stock-summary/:productId`
 5. Paralel: frontend'in Vite + TS yapisina tasinmasi (once Stoklar ekrani)
 6. Faz 2: pilot musteri (buyuk depo) ile gercek kullanim
 7. Faz 3: RFID dilimi — cihazlar teslim alininca

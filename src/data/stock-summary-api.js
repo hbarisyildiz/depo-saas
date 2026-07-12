@@ -160,14 +160,25 @@ window.DepoSaas = window.DepoSaas || {};
     const endpoint =
       (window.DepoSaas.apiConfig && window.DepoSaas.apiConfig.stockSummaryUrl) || DEFAULT_ENDPOINT;
     const query = buildQuery(filters).toString();
+    const headers = { Accept: 'application/json' };
+    const token =
+      window.DepoSaas.auth && typeof window.DepoSaas.auth.getToken === 'function'
+        ? window.DepoSaas.auth.getToken()
+        : null;
+    if (token) {
+      headers.Authorization = 'Bearer ' + token;
+    }
+
     const response = await fetch(endpoint + '?' + query, {
       method: 'GET',
-      headers: { Accept: 'application/json' },
+      headers: headers,
       signal: options && options.signal ? options.signal : undefined,
     });
 
     if (!response.ok) {
-      throw new Error('Stock summary request failed with status ' + response.status + '.');
+      const error = new Error('Stock summary request failed with status ' + response.status + '.');
+      error.status = response.status;
+      throw error;
     }
 
     return response.json();
